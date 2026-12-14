@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBERCLINIC // Império de Implantes</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050811'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff006e'/%3E%3C/svg%3E" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Cyberpunk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #050811;
+      --panel-bg: rgba(11, 16, 29, 0.88);
+      --cyan: #00f0ff;
+      --magenta: #ff006e;
+      --purple: #d946ef;
+      --gold: #facc15;
+      --green: #00ff9d;
+      --common: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: #e2f1ff;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(255, 0, 110, 0.09) 0%, transparent 45%);
+    }
+
+    .font-display { font-family: 'Orbitron', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    /* Scanlines sutis */
+    .crt-lines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.14) 50%);
+      background-size: 100% 4px;
+      opacity: 0.4;
+    }
+
+    /* Painéis HUD */
+    .cyber-panel {
+      background: var(--panel-bg);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(0, 240, 255, 0.03);
+      position: relative;
+    }
+
+    .cyber-panel::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 18px;
+      width: 44px;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      border-radius: 2px;
+    }
+
+    /* Botões estilizados */
+    .btn-cyber {
+      transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      border-radius: 8px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+    .btn-cyber:active:not(:disabled) { transform: scale(0.96); }
+    .btn-cyber:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      filter: grayscale(0.6);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(0, 110, 170, 0.38));
+      border: 1px solid var(--cyan);
+      color: #e6fdff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+    .btn-cyan:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.36), rgba(0, 140, 200, 0.52));
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+
+    .btn-magenta {
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.25), rgba(150, 0, 65, 0.42));
+      border: 1px solid var(--magenta);
+      color: #ffe5f0;
+      box-shadow: 0 0 12px rgba(255, 0, 110, 0.22);
+    }
+    .btn-magenta:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.42), rgba(180, 0, 80, 0.58));
+      box-shadow: 0 0 18px rgba(255, 0, 110, 0.48);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(161, 98, 7, 0.42));
+      border: 1px solid var(--gold);
+      color: #fef9c3;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.22);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.4), rgba(180, 115, 10, 0.56));
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.48);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, rgba(0, 255, 157, 0.2), rgba(0, 130, 82, 0.38));
+      border: 1px solid var(--green);
+      color: #e6fff5;
+      box-shadow: 0 0 10px rgba(0, 255, 157, 0.18);
+    }
+    .btn-green:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(0, 255, 157, 0.35), rgba(0, 160, 100, 0.52));
+      box-shadow: 0 0 16px rgba(0, 255, 157, 0.45);
+    }
+
+    /* Botão principal Varredura Rápida */
+    .scan-btn {
+      background: radial-gradient(circle at 50% 25%, rgba(0, 240, 255, 0.28), rgba(7, 18, 36, 0.95));
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.24), inset 0 0 22px rgba(0, 240, 255, 0.12);
+    }
+    .scan-btn:hover {
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.45), inset 0 0 28px rgba(0, 240, 255, 0.22);
+    }
+
+    /* Cartões de Raridade */
+    .rarity-common { border-color: rgba(148, 163, 184, 0.45); background: rgba(15, 23, 42, 0.85); }
+    .rarity-rare { border-color: rgba(0, 240, 255, 0.65); background: rgba(8, 28, 44, 0.85); box-shadow: 0 0 14px rgba(0, 240, 255, 0.12); }
+    .rarity-epic { border-color: rgba(217, 70, 239, 0.72); background: rgba(34, 12, 46, 0.86); box-shadow: 0 0 16px rgba(217, 70, 239, 0.18); }
+    .rarity-legendary {
+      border-color: rgba(250, 204, 21, 0.9);
+      background: linear-gradient(135deg, rgba(48, 32, 8, 0.9), rgba(22, 16, 36, 0.92));
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.28), inset 0 0 16px rgba(250, 204, 21, 0.12);
+    }
+
+    /* Abas */
+    .main-tab {
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .main-tab.active {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      border-bottom: 2px solid var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+    }
+
+    /* Texto flutuante */
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.92); }
+      25% { opacity: 1; transform: translate(-50%, -18px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -58px) scale(0.95); }
+    }
+    .floating-text {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      text-shadow: 0 0 10px currentColor, 0 2px 4px #000;
+      animation: floatUp 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    /* Pulso de badge */
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(250, 204, 21, 0.7); }
+      50% { transform: scale(1.12); box-shadow: 0 0 16px rgba(255, 0, 110, 0.9); }
+    }
+    .badge-pulse { animation: badgePulse 1.1s infinite; }
+
+    /* Destaque do Tour Guiado / Demo Interativa */
+    @keyframes tourRingPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 3px #facc15, 0 0 26px rgba(250, 204, 21, 0.75);
+      }
+      50% {
+        box-shadow: 0 0 0 6px #00f0ff, 0 0 36px rgba(0, 240, 255, 0.9);
+      }
+    }
+    .tour-highlight {
+      position: relative !important;
+      z-index: 62 !important;
+      border-radius: 12px;
+      animation: tourRingPulse 1.3s infinite ease-in-out;
+    }
+
+    /* Canvas */
+    #cityCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(5, 8, 17, 0.7); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.32); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 240, 255, 0.6); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="crt-lines"></div>
+
+  <!-- ================= HUD SUPERIOR ================= -->
+  <header class="sticky top-0 z-40 bg-[#050811]/95 border-b border-cyan-500/30 backdrop-blur-md px-3 py-2.5 lg:px-5 shadow-lg shadow-cyan-950/30">
+    <div class="max-w-[1620px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Identidade -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-400 flex items-center justify-center shadow-[0_0_12px_rgba(0,240,255,0.4)] shrink-0">
+          <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-sm sm:text-base font-black tracking-wider text-cyan-300 leading-tight">
+            CYBERCLINIC <span class="text-[#ff006e] text-xs font-mono-tech hidden md:inline">// IMPÉRIO DE IMPLANTES</span>
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] font-mono-tech text-slate-400">
+            <span id="hudUniverseBadge" class="text-yellow-300 font-semibold">NV.1 PORÃO NO BECO</span>
+            <span class="text-slate-600">|</span>
+            <span id="hudActiveZone" class="text-cyan-300">ZONA: LIXÃO DO SETOR 4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recursos -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- Créditos -->
+        <div class="bg-slate-900/90 border border-yellow-400/45 rounded-lg px-2.5 py-1 min-w-[110px]">
+          <div class="text-[10px] font-mono-tech text-yellow-300/80 uppercase">Créditos</div>
+          <div class="font-mono-tech text-sm sm:text-base font-bold text-yellow-300">₵ <span id="hudCredits">200</span></div>
+        </div>
+
+        <!-- Peças de Cromo -->
+        <div class="bg-slate-900/90 border border-cyan-400/45 rounded-lg px-2.5 py-1 min-w-[110px]">
+          <div class="text-[10px] font-mono-tech text-cyan-300/80 uppercase">Peças Cromo</div>
+          <div class="font-mono-tech text-sm sm:text-base font-bold text-cyan-300">⚙ <span id="hudParts">12</span></div>
+        </div>
+
+        <!-- Equipe -->
+        <div class="bg-slate-900/90 border border-fuchsia-400/45 rounded-lg px-2.5 py-1 min-w-[96px]">
+          <div class="text-[10px] font-mono-tech text-fuchsia-300/80 uppercase">Equipe</div>
+          <div class="font-mono-tech text-sm sm:text-base font-bold text-fuchsia-300">👥 <span id="hudStaff">0/4</span></div>
+        </div>
+
+        <!-- Utilitários -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="openBriefingOverlay(true)" title="Ver Briefing & Demo Guiada" class="btn-cyber btn-gold px-2.5 py-2 text-[11px] font-display">📖 GUIA / DEMO</button>
+          <button id="btnAudio" onclick="toggleAudio()" title="Ativar/Mutar Som" class="btn-cyber btn-cyan px-2.5 py-2 text-xs">🔊</button>
+          <button onclick="manualSave()" title="Salvar Agora" class="btn-cyber btn-green px-2.5 py-2 text-xs">💾</button>
+          <button onclick="openResetModal()" title="Resetar Jogo" class="btn-cyber btn-magenta px-2.5 py-2 text-xs">⚠</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CORPO PRINCIPAL ================= -->
+  <main class="flex-1 max-w-[1620px] w-full mx-auto p-3 lg:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+
+    <!-- COLUNA ESQUERDA (4 cols): CANVAS EVOLUTIVO + STATUS DOS 4 SETORES + LOG -->
+    <aside class="lg:col-span-4 flex flex-col gap-3.5">
+      <!-- Canvas Evolutivo Cyberpunk -->
+      <div class="cyber-panel p-2.5">
+        <div class="flex items-center justify-between px-1 pb-2">
+          <span class="font-display text-[11px] tracking-widest text-cyan-300 uppercase flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            Skyline do Setor
+          </span>
+          <span id="canvasDroneStatus" class="font-mono-tech text-[10px] text-slate-400">0 DRONES EM CAMPO</span>
+        </div>
+        <div id="canvasWrapper" class="relative w-full h-[220px] sm:h-[250px] lg:h-[265px] rounded-lg overflow-hidden border border-cyan-500/30 bg-[#04060d]">
+          <canvas id="cityCanvas"></canvas>
+          <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
+            <span id="canvasDistrictLabel" class="bg-black/70 border border-cyan-500/30 rounded px-2 py-0.5 font-mono-tech text-[10px] text-yellow-300 font-bold">
+              PORÃO NO BECO
+            </span>
+            <span id="canvasBonusLabel" class="bg-black/70 border border-pink-500/30 rounded px-2 py-0.5 font-mono-tech text-[10px] text-pink-300">
+              BASE CLANDESTINA
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monitor dos 4 Setores em Tempo Real -->
+      <div class="cyber-panel p-3">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-display text-[11px] tracking-widest text-cyan-300 uppercase">Automação dos Setores</h2>
+          <span class="font-mono-tech text-[10px] text-slate-400">CICLOS EM TEMPO REAL</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2" id="sectorMonitors">
+          <!-- Buscadores -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2">
+            <div class="flex justify-between items-center text-[11px] mb-1">
+              <span class="font-bold text-cyan-300">🔍 Buscadores <span id="monCount-searcher" class="font-mono-tech text-slate-400">(0)</span></span>
+              <span id="monState-searcher" class="font-mono-tech text-[10px] text-slate-400">SEM EQUIPE</span>
+            </div>
+            <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden">
+              <div id="monBar-searcher" class="h-full bg-cyan-400 transition-all duration-100" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Construtores -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2">
+            <div class="flex justify-between items-center text-[11px] mb-1">
+              <span class="font-bold text-amber-300">🔧 Construtores <span id="monCount-builder" class="font-mono-tech text-slate-400">(0)</span></span>
+              <span id="monState-builder" class="font-mono-tech text-[10px] text-slate-400">SEM EQUIPE</span>
+            </div>
+            <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden">
+              <div id="monBar-builder" class="h-full bg-amber-400 transition-all duration-100" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Cirurgiões -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2">
+            <div class="flex justify-between items-center text-[11px] mb-1">
+              <span class="font-bold text-emerald-300">🩺 Cirurgiões <span id="monCount-surgeon" class="font-mono-tech text-slate-400">(0)</span></span>
+              <span id="monState-surgeon" class="font-mono-tech text-[10px] text-slate-400">SEM EQUIPE</span>
+            </div>
+            <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden">
+              <div id="monBar-surgeon" class="h-full bg-emerald-400 transition-all duration-100" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Fixers (Buscadores de Clientes) -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2">
+            <div class="flex justify-between items-center text-[11px] mb-1">
+              <span class="font-bold text-pink-400">📡 Fixers <span id="monCount-fixer" class="font-mono-tech text-slate-400">(0)</span></span>
+              <span id="monState-fixer" class="font-mono-tech text-[10px] text-slate-400">PASSIVO</span>
+            </div>
+            <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden">
+              <div id="monBar-fixer" class="h-full bg-pink-500 transition-all duration-100" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log de Eventos em Tempo Real -->
+      <div class="cyber-panel p-3">
+        <div class="flex items-center justify-between mb-1.5 pb-1.5 border-b border-cyan-500/20">
+          <span class="font-mono-tech text-[11px] text-emerald-400 font-bold">&gt;_ LOG DE OPERAÇÕES</span>
+          <span id="saveIndicator" class="font-mono-tech text-[10px] text-slate-500">AUTO-SAVE</span>
+        </div>
+        <div id="eventLog" class="font-mono-tech text-[11px] h-[165px] overflow-y-auto space-y-1 pr-1"></div>
+      </div>
+    </aside>
+
+    <!-- COLUNA DIREITA (8 cols): ABAS PRINCIPAIS -->
+    <section class="lg:col-span-8 cyber-panel overflow-hidden flex flex-col">
+      <!-- Barra de Abas -->
+      <div class="grid grid-cols-3 border-b border-cyan-500/25 bg-slate-950/70">
+        <button onclick="switchMainTab('ops')" id="tabBtn-ops" class="main-tab active py-3.5 px-2 text-xs sm:text-sm font-display font-bold tracking-wide">
+          CLÍNICA & OPERAÇÕES
+        </button>
+        <button onclick="switchMainTab('recruit')" id="tabBtn-recruit" class="main-tab py-3.5 px-2 text-xs sm:text-sm font-display font-bold tracking-wide text-slate-400 hover:text-cyan-200 flex items-center justify-center gap-1.5">
+          <span>RECRUTAMENTO & EQUIPE</span>
+          <span id="recruitBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono-tech font-bold bg-pink-600 text-white badge-pulse">3</span>
+        </button>
+        <button onclick="switchMainTab('universe')" id="tabBtn-universe" class="main-tab py-3.5 px-2 text-xs sm:text-sm font-display font-bold tracking-wide text-slate-400 hover:text-cyan-200">
+          UNIVERSO & ZONAS
+        </button>
+      </div>
+
+      <!-- Conteúdo das Abas -->
+      <div class="p-3.5 sm:p-4">
+
+        <!-- ==================== ABA 1: CLÍNICA & OPERAÇÕES ==================== -->
+        <div id="tabPanel-ops" class="space-y-4">
+          <!-- Barra de Ação Manual + Expedição Atual -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <!-- Botão Varredura Rápida -->
+            <div id="tourTargetScan" class="md:col-span-5">
+              <button onclick="manualQuickScan(event)" class="scan-btn btn-cyber w-full h-full py-3.5 px-4 rounded-xl flex flex-col items-center justify-center gap-1 text-center">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">📡</span>
+                  <span class="font-display text-sm sm:text-base font-black text-cyan-200 tracking-wider">VARREDURA RÁPIDA</span>
+                </div>
+                <span class="font-mono-tech text-[11px] text-cyan-300/80">Garimpa Peças de Cromo e chance de Implante</span>
+              </button>
+            </div>
+
+            <!-- Resumo da Expedição Ativa -->
+            <div class="md:col-span-7 bg-slate-950/75 border border-cyan-500/25 rounded-xl p-3 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-mono-tech text-slate-400 uppercase">Expedição Ativa dos Buscadores</div>
+                  <div id="opsZoneTitle" class="font-display text-sm font-bold text-cyan-300">Lixão do Setor 4</div>
+                </div>
+                <button onclick="switchMainTab('universe')" class="btn-cyber btn-cyan px-2.5 py-1.5 text-[10px] font-display">
+                  TROCAR ZONA
+                </button>
+              </div>
+              <div id="opsZoneLootInfo" class="font-mono-tech text-[11px] text-slate-300 mt-1.5">
+                Loot possível: Peças de Cromo, Olho Óptico (Danificado/Funcional)
+              </div>
+              <div class="mt-2 flex items-center gap-2">
+                <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                  <div id="opsExpeditionBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-100" style="width:0%"></div>
+                </div>
+                <span id="opsExpeditionSpeed" class="font-mono-tech text-[10px] text-cyan-300 whitespace-nowrap">0.0x</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid: Estoque de Implantes (Esquerda) + Fila de Clientes (Direita) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <!-- Estoque & Oficina de Implantes -->
+            <div id="tourTargetWorkshop" class="xl:col-span-7 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xs tracking-widest text-cyan-300 uppercase">Estoque & Oficina de Implantes</h3>
+                <span class="font-mono-tech text-[10px] text-slate-400">Funcionais → Clientes | Danificados → Consertar</span>
+              </div>
+              <div id="implantsInventoryList" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Fila de Clientes da Clínica -->
+            <div id="tourTargetQueue" class="xl:col-span-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xs tracking-widest text-emerald-300 uppercase flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Fila de Clientes (<span id="clientQueueCount">0/4</span>)
+                </h3>
+                <span class="font-mono-tech text-[10px] text-yellow-300">VIP paga 2.5x!</span>
+              </div>
+              <div id="clientQueueList" class="space-y-2.5 min-h-[220px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== ABA 2: RECRUTAMENTO & EQUIPE ==================== -->
+        <div id="tabPanel-recruit" class="hidden space-y-5">
+          <!-- Cabeçalho de Candidatos -->
+          <div id="tourTargetRecruit" class="bg-slate-950/75 border border-fuchsia-500/35 rounded-xl p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-sm font-bold text-fuchsia-300">CANDIDATOS NA SALA DE ESPERA</h3>
+                <p class="text-xs text-slate-400">Novos especialistas chegam periodicamente. Contrate antes que vão embora!</p>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono-tech text-xs text-cyan-300">
+                  PRÓXIMO: <span id="nextCandidateTimer" class="font-bold text-white">15s</span>
+                </div>
+                <button id="btnRefreshCandidates" onclick="refreshCandidatesPaid()" class="btn-cyber btn-magenta px-3 py-1.5 text-xs font-mono-tech">
+                  ATUALIZAR (₵ 45)
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista de Candidatos Disponíveis -->
+            <div id="candidatesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Equipe Atual Organizada por Cargo -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-display text-sm font-bold text-cyan-300">SUA EQUIPE ATUAL (<span id="teamCountHeader">0/4</span> VAGAS)</h3>
+              <span class="font-mono-tech text-[11px] text-slate-400">Demita funcionários comuns para dar lugar a raros/lendários</span>
+            </div>
+            <div id="teamByRoleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- ==================== ABA 3: UNIVERSO & ZONAS ==================== -->
+        <div id="tabPanel-universe" class="hidden space-y-5">
+          <!-- Seção 1: Zonas de Busca -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="font-display text-sm font-bold text-cyan-300">ZONAS DE EXPEDIÇÃO (BUSCA DE IMPLANTES)</h3>
+              <span class="font-mono-tech text-[11px] text-slate-400">Selecione onde seus Buscadores atuam</span>
+            </div>
+            <div id="zonesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Seção 2: Infraestrutura & Melhorias da Clínica -->
+          <div>
+            <h3 class="font-display text-sm font-bold text-fuchsia-300 mb-2.5">MELHORIAS DA CLÍNICA</h3>
+            <div id="clinicUpgradesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Seção 3: Construção do Universo Cyberpunk -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="font-display text-sm font-bold text-yellow-300">EVOLUÇÃO DO UNIVERSO CYBERPUNK</h3>
+              <span class="font-mono-tech text-[11px] text-slate-400">Transforma o Canvas e dá bônus permanentes</span>
+            </div>
+            <div id="universeLevelsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL CUSTOMIZADO (SEM ALERT/CONFIRM) ================= -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-panel max-w-md w-full p-5 border-pink-500/50">
+      <h3 id="modalTitle" class="font-display text-base font-black text-pink-400 mb-2">CONFIRMAÇÃO</h3>
+      <p id="modalBody" class="text-sm text-slate-200 leading-relaxed mb-5"></p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeModal()" class="btn-cyber btn-cyan px-4 py-2 text-xs font-display">CANCELAR</button>
+        <button id="modalConfirmBtn" class="btn-cyber btn-magenta px-4 py-2 text-xs font-display">CONFIRMAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TELA INICIAL DE BRIEFING / ONBOARDING ================= -->
+  <div id="briefingOverlay" class="hidden fixed inset-0 z-[70] bg-[#04060e]/95 backdrop-blur-md overflow-y-auto flex items-center justify-center p-3 sm:p-6">
+    <div class="cyber-panel max-w-3xl w-full p-4 sm:p-7 border-cyan-400/50 my-auto shadow-[0_0_50px_rgba(0,240,255,0.2)]">
+      <!-- Topo do Briefing -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-cyan-500/25">
+        <div>
+          <div class="font-mono-tech text-[10px] sm:text-xs text-pink-400 tracking-widest uppercase">PROTOCOLO DE INICIALIZAÇÃO // CYBERCLINIC</div>
+          <h2 class="font-display text-base sm:text-xl font-black text-cyan-300 tracking-wide">MANUAL DO OPERADOR CLANDESTINO</h2>
+        </div>
+        <button onclick="skipBriefingToGame()" class="btn-cyber btn-magenta px-3 py-1.5 text-[11px] font-mono-tech">
+          PULAR PARA O JOGO ⏭
+        </button>
+      </div>
+
+      <!-- Barra de Progresso dos 4 Passos -->
+      <div class="grid grid-cols-4 gap-2 mb-5">
+        <button onclick="goToBriefingStep(0)" id="bStepPill-0" class="py-1.5 px-2 rounded-lg border text-[10px] sm:text-xs font-mono-tech font-bold text-center transition-all"></button>
+        <button onclick="goToBriefingStep(1)" id="bStepPill-1" class="py-1.5 px-2 rounded-lg border text-[10px] sm:text-xs font-mono-tech font-bold text-center transition-all"></button>
+        <button onclick="goToBriefingStep(2)" id="bStepPill-2" class="py-1.5 px-2 rounded-lg border text-[10px] sm:text-xs font-mono-tech font-bold text-center transition-all"></button>
+        <button onclick="goToBriefingStep(3)" id="bStepPill-3" class="py-1.5 px-2 rounded-lg border text-[10px] sm:text-xs font-mono-tech font-bold text-center transition-all"></button>
+      </div>
+
+      <!-- Conteúdo Dinâmico do Passo Atual -->
+      <div id="briefingStepContent" class="min-h-[260px] sm:min-h-[290px]"></div>
+
+      <!-- Rodapé de Navegação -->
+      <div class="mt-6 pt-4 border-t border-cyan-500/25 flex flex-wrap items-center justify-between gap-3">
+        <button id="btnBriefingPrev" onclick="prevBriefingStep()" class="btn-cyber btn-cyan px-4 py-2 text-xs font-display">
+          ◀ ANTERIOR
+        </button>
+        <div class="font-mono-tech text-xs text-slate-400" id="briefingStepCounter">PASSO 1 DE 4</div>
+        <button id="btnBriefingNext" onclick="nextBriefingStep()" class="btn-cyber btn-gold px-5 py-2 text-xs font-display">
+          PRÓXIMO ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CARD FLUTUANTE DO TOUR GUIADO / DEMO INTERATIVA ================= -->
+  <div id="demoTourCard" class="hidden fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[410px] z-[65] cyber-panel p-4 border-yellow-400/80 bg-[#070c1a]/95 shadow-[0_0_35px_rgba(250,204,21,0.35)]">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <span id="demoTourBadge" class="px-2 py-0.5 rounded bg-yellow-400/20 border border-yellow-400 text-yellow-300 font-mono-tech text-[10px] font-bold">
+        DEMO GUIADA • ETAPA 1/5
+      </span>
+      <button onclick="endDemoTour(false)" class="text-[11px] font-mono-tech text-slate-400 hover:text-pink-400 underline">
+        Pular Tour
+      </button>
+    </div>
+    <h4 id="demoTourTitle" class="font-display text-sm font-black text-cyan-300 mb-1"></h4>
+    <p id="demoTourDesc" class="text-xs text-slate-200 leading-relaxed mb-3"></p>
+    <div class="flex items-center justify-between gap-2">
+      <span id="demoTourHint" class="font-mono-tech text-[10px] text-emerald-300"></span>
+      <button id="demoTourActionBtn" onclick="advanceDemoTour()" class="btn-cyber btn-gold px-3 py-1.5 text-[11px] font-display">
+        AVANÇAR ▶
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= SCRIPT PRINCIPAL ================= -->
+  <script>
+    /* =========================================================================
+       1. ÁUDIO SINTETIZADO (WEB AUDIO API)
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(freq, type, dur, vol = 0.06, slide = null) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (slide) osc.frequency.exponentialRampToValueAtTime(slide, this.ctx.currentTime + dur);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + dur);
+        } catch (e) {}
+      },
+      scan() { this.tone(320 + Math.random() * 90, 'triangle', 0.08, 0.06, 520); },
+      repair() {
+        this.tone(280, 'sawtooth', 0.06, 0.04, 420);
+        setTimeout(() => this.tone(520, 'triangle', 0.08, 0.05, 680), 55);
+      },
+      sell() {
+        this.tone(880, 'sine', 0.07, 0.06);
+        setTimeout(() => this.tone(1318, 'triangle', 0.12, 0.07), 65);
+      },
+      hire() {
+        this.tone(440, 'triangle', 0.09, 0.06, 660);
+        setTimeout(() => this.tone(660, 'sine', 0.14, 0.07, 990), 80);
+      },
+      rareAlert() {
+        this.tone(740, 'sine', 0.08, 0.06);
+        setTimeout(() => this.tone(987, 'sine', 0.09, 0.06), 85);
+        setTimeout(() => this.tone(1480, 'triangle', 0.16, 0.07), 170);
+      }
+    };
+
+    function toggleAudio() {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('btnAudio').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      if (SoundFX.enabled) SoundFX.scan();
+    }
+
+    /* =========================================================================
+       2. CONFIGURAÇÕES E CATÁLOGOS DO JOGO
+       ========================================================================= */
+    const IMPLANTS = [
+      {
+        id: 'optics',
+        name: 'Olho Óptico',
+        tier: 1,
+        repairParts: 4,
+        craftParts: 10,
+        sellCredits: 48,
+        color: '#00f0ff',
+        icon: '👁️'
+      },
+      {
+        id: 'arm',
+        name: 'Braço Hidráulico',
+        tier: 2,
+        repairParts: 12,
+        craftParts: 28,
+        sellCredits: 165,
+        color: '#facc15',
+        icon: '🦾'
+      },
+      {
+        id: 'reflex',
+        name: 'Reflexo Neural',
+        tier: 3,
+        repairParts: 30,
+        craftParts: 70,
+        sellCredits: 540,
+        color: '#ff006e',
+        icon: '⚡'
+      },
+      {
+        id: 'heart',
+        name: 'Coração Sintético',
+        tier: 4,
+        repairParts: 75,
+        craftParts: 175,
+        sellCredits: 1850,
+        color: '#00ff9d',
+        icon: '🫀'
+      },
+      {
+        id: 'cortex',
+        name: 'Córtex Quântico',
+        tier: 5,
+        repairParts: 190,
+        craftParts: 440,
+        sellCredits: 6500,
+        color: '#d946ef',
+        icon: '🧠'
+      }
+    ];
+
+    const ZONES = [
+      {
+        id: 'scrapyard',
+        name: 'Lixão do Setor 4',
+        desc: 'Montanhas de eletrônicos descartados. Fácil de explorar.',
+        unlockCost: 0,
+        partsMin: 4,
+        partsMax: 8,
+        implants: ['optics'],
+        baseFuncChance: 0.22,
+        baseDmgChance: 0.55
+      },
+      {
+        id: 'neon_alley',
+        name: 'Beco Neon',
+        desc: 'Mercado paralelo de peças usadas e próteses de rua.',
+        unlockCost: 450,
+        partsMin: 10,
+        partsMax: 18,
+        implants: ['optics', 'arm'],
+        baseFuncChance: 0.25,
+        baseDmgChance: 0.58
+      },
+      {
+        id: 'factory',
+        name: 'Fábrica Abandonada',
+        desc: 'Linha de montagem desativada cheia de hardware militar.',
+        unlockCost: 2200,
+        partsMin: 24,
+        partsMax: 42,
+        implants: ['arm', 'reflex'],
+        baseFuncChance: 0.27,
+        baseDmgChance: 0.60
+      },
+      {
+        id: 'megacorp',
+        name: 'Torre Megacorp',
+        desc: 'Infiltração em laboratórios corporativos de alta segurança.',
+        unlockCost: 11500,
+        partsMin: 60,
+        partsMax: 100,
+        implants: ['reflex', 'heart'],
+        baseFuncChance: 0.30,
+        baseDmgChance: 0.62
+      },
+      {
+        id: 'orbital',
+        name: 'Estação Orbital',
+        desc: 'Destroços de protótipos pós-humanos em gravidade zero.',
+        unlockCost: 58000,
+        partsMin: 150,
+        partsMax: 240,
+        implants: ['heart', 'cortex'],
+        baseFuncChance: 0.34,
+        baseDmgChance: 0.65
+      }
+    ];
+
+    const RARITIES = {
+      common: {
+        id: 'common',
+        label: 'Comum',
+        mult: 1.0,
+        costMult: 1.0,
+        textClass: 'text-slate-300',
+        badgeClass: 'bg-slate-700/80 text-slate-200 border-slate-500',
+        cardClass: 'rarity-common',
+        hex: '#94a3b8'
+      },
+      rare: {
+        id: 'rare',
+        label: 'Raro',
+        mult: 1.6,
+        costMult: 2.3,
+        textClass: 'text-cyan-300',
+        badgeClass: 'bg-cyan-500/20 text-cyan-200 border-cyan-400',
+        cardClass: 'rarity-rare',
+        hex: '#00f0ff'
+      },
+      epic: {
+        id: 'epic',
+        label: 'Épico',
+        mult: 2.6,
+        costMult: 5.5,
+        textClass: 'text-fuchsia-300',
+        badgeClass: 'bg-fuchsia-500/25 text-fuchsia-200 border-fuchsia-400',
+        cardClass: 'rarity-epic',
+        hex: '#d946ef'
+      },
+      legendary: {
+        id: 'legendary',
+        label: 'Lendário',
+        mult: 4.5,
+        costMult: 14.0,
+        textClass: 'text-yellow-300',
+        badgeClass: 'bg-yellow-400/25 text-yellow-200 border-yellow-400',
+        cardClass: 'rarity-legendary',
+        hex: '#facc15'
+      }
+    };
+
+    const ROLES = {
+      searcher: {
+        id: 'searcher',
+        name: 'Buscador',
+        icon: '🔍',
+        color: 'text-cyan-300',
+        baseCost: 70,
+        desc: 'Faz expedições idle em busca de peças, implantes danificados e funcionais.',
+        legendaryBonus: '+20% chance de Implante Funcional e chance de Loot Duplo'
+      },
+      builder: {
+        id: 'builder',
+        name: 'Construtor',
+        icon: '🔧',
+        color: 'text-amber-300',
+        baseCost: 85,
+        desc: 'Conserta implantes danificados e fabrica novos usando peças.',
+        legendaryBonus: '35% chance de consertar/fabricar sem gastar peças'
+      },
+      surgeon: {
+        id: 'surgeon',
+        name: 'Cirurgião',
+        icon: '🩺',
+        color: 'text-emerald-300',
+        baseCost: 90,
+        desc: 'Atende clientes da fila instalando implantes e gerando créditos.',
+        legendaryBonus: '+40% de gorjeta extra em cada cirurgia'
+      },
+      fixer: {
+        id: 'fixer',
+        name: 'Buscador de Clientes',
+        shortName: 'Fixer',
+        icon: '📡',
+        color: 'text-pink-400',
+        baseCost: 80,
+        desc: 'Atrai clientes rapidamente e aumenta a chance de Clientes VIP (2.5x).',
+        legendaryBonus: '+25% chance extra de Cliente VIP'
+      }
+    };
+
+    const UNIVERSE_LEVELS = [
+      {
+        level: 1,
+        name: 'Porão no Beco',
+        short: 'NV.1 PORÃO NO BECO',
+        desc: 'Uma sala úmida sob a chuva ácida com uma maca improvisada.',
+        bonus: 'Base Clandestina Inicial',
+        cost: 0
+      },
+      {
+        level: 2,
+        name: 'Clínica Neon',
+        short: 'NV.2 CLÍNICA NEON',
+        desc: 'Fachada iluminada atrai clientes mais confiantes e bem pagos.',
+        bonus: '+30% Créditos em todas as cirurgias',
+        cost: 750
+      },
+      {
+        level: 3,
+        name: 'Distrito Comercial',
+        short: 'NV.3 DISTRITO COMERCIAL',
+        desc: 'Rotas de drones e oficinas parceiras ampliam o fluxo de cromo.',
+        bonus: '+40% Peças e Loot nas expedições',
+        cost: 3800
+      },
+      {
+        level: 4,
+        name: 'Torre Megacorp',
+        short: 'NV.4 TORRE MEGACORP',
+        desc: 'Andares inteiros dedicados à biotecnologia de ponta.',
+        bonus: '+40% Velocidade de toda a equipe',
+        cost: 19000
+      },
+      {
+        level: 5,
+        name: 'Metrópole Orbital',
+        short: 'NV.5 METRÓPOLE ORBITAL',
+        desc: 'Sua clínica domina o skyline e a órbita terrestre.',
+        bonus: '2X Créditos e Loot Global',
+        cost: 95000
+      }
+    ];
+
+    const FIRST_NAMES = [
+      'Kael', 'Vex', 'Nova', 'Jinx', 'Soren', 'Nyx', 'Dante', 'Kira', 'Zane',
+      'Lyra', 'Raze', 'Talia', 'Cipher', 'Mako', 'Yuki', 'Axel', 'Valk', 'Echo'
+    ];
+    const SURNAMES = [
+      'Vance', 'Kuroda', 'Chrome', 'Nero', 'Sato', 'Mercer', 'Volt', 'Hex',
+      'Kowalski', 'Stryker', 'Zero', 'Vega', 'Mori', 'Steel', 'Reyes', 'Flux'
+    ];
+    const CLIENT_TYPES = [
+      { label: 'Mercenário', icon: '🔫' },
+      { label: 'Netrunner', icon: '💻' },
+      { label: 'Corpo-Exec', icon: '💼' },
+      { label: 'Piloto Drone', icon: '🚁' },
+      { label: 'Caçador', icon: '🎯' }
+    ];
+
+    /* =========================================================================
+       3. ESTADO DO JOGO & PERSISTÊNCIA
+       ========================================================================= */
+    const SAVE_KEY = 'cyberclinic_expedition_save_v2';
+
+    function createDefaultState() {
+      const inv = {};
+      IMPLANTS.forEach(imp => {
+        inv[imp.id] = { functional: 0, damaged: 0 };
+      });
+      return {
+        credits: 200,
+        parts: 12,
+        universeLevel: 1,
+        activeZoneId: 'scrapyard',
+        unlockedZones: ['scrapyard'],
+        inventory: inv,
+        staff: [], // { uid, name, role, rarity, eff }
+        maxStaff: 4,
+        antennaLevel: 1, // 1 a 6
+        maxQueue: 4,     // 4 a 10
+        stats: {
+          expeditions: 0,
+          repairs: 0,
+          crafts: 0,
+          surgeries: 0,
+          totalEarned: 0
+        }
+      };
+    }
+
+    let state = createDefaultState();
+
+    // Estado volátil de sessão
+    let activeTab = 'ops';
+    let candidates = []; // { uid, name, role, rarity, eff, cost, timeLeft, maxTime }
+    let nextCandidateIn = 15;
+    let unseenRareCandidate = false;
+    let clientQueue = []; // { uid, name, icon, implantId, isVip, timeLeft, maxTime }
+    let passiveClientTimer = 9;
+
+    // Progresso dos 4 setores (0 a 1)
+    const sectorProg = {
+      searcher: 0,
+      builder: 0,
+      surgeon: 0,
+      fixer: 0
+    };
+
+    let currentModalCallback = null;
+
+    /* =========================================================================
+       3B. BRIEFING INICIAL & DEMO INTERATIVA GUIADA
+       ========================================================================= */
+    const BRIEFING_KEY = 'cyberclinic_briefing_accepted_v1';
+    let briefingStep = 0;
+    let briefingAgreed = false;
+
+    const demoTourState = {
+      active: false,
+      step: 0 // 0..4 (5 etapas)
+    };
+
+    const BRIEFING_STEPS = [
+      {
+        pill: '1. O UNIVERSO',
+        render: () => `
+          <div class="space-y-3.5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400 flex items-center justify-center text-2xl shrink-0">🌆</div>
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-white">Do Porão Clandestino à Metrópole Orbital</h3>
+                <p class="text-xs text-cyan-300 font-mono-tech">IDLE TYCOON • CONSTRUÇÃO DE MUNDO CYBERPUNK</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Em <strong class="text-cyan-300">CYBERCLINIC</strong>, você assume uma clínica cibernética clandestina no submundo do Setor 4. Enquanto as megacorporações cobram fortunas, você recicla sucata tecnológica, restaura próteses danificadas e atende mercenários, netrunners e executivos VIP.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div class="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-3">
+                <div class="text-lg mb-1">🏚️ ➔ 🏙️</div>
+                <div class="font-display text-xs font-bold text-cyan-300">Skyline Vivo</div>
+                <p class="text-[11px] text-slate-400 mt-1">Cada evolução transforma o cenário em tempo real com letreiros neon, carros voadores e torres megacorp.</p>
+              </div>
+              <div class="bg-slate-950/80 border border-pink-500/30 rounded-xl p-3">
+                <div class="text-lg mb-1">🗺️ 5 Zonas</div>
+                <div class="font-display text-xs font-bold text-pink-400">Exploração</div>
+                <p class="text-[11px] text-slate-400 mt-1">Desbloqueie desde o Lixão do Setor 4 até a Estação Orbital para encontrar implantes raros.</p>
+              </div>
+              <div class="bg-slate-950/80 border border-yellow-500/30 rounded-xl p-3">
+                <div class="text-lg mb-1">⚡ Automação</div>
+                <div class="font-display text-xs font-bold text-yellow-300">Império Idle</div>
+                <p class="text-[11px] text-slate-400 mt-1">Contrate especialistas que operam sua clínica 100% no piloto automático.</p>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        pill: '2. O CICLO',
+        render: () => `
+          <div class="space-y-3.5">
+            <h3 class="font-display text-base sm:text-lg font-bold text-white">O Ciclo dos Implantes: Busca ➔ Oficina ➔ Cirurgia</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Toda a economia da sua clínica gira em torno de transformar hardware encontrado nas ruas em cirurgias lucrativas:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-slate-950/85 border border-sky-400/40 rounded-xl p-3">
+                <div class="font-display text-xs font-bold text-sky-300 mb-1.5">1. EXPEDIÇÕES & VARREDURA</div>
+                <ul class="text-xs text-slate-300 space-y-1.5">
+                  <li><span class="text-emerald-300 font-bold">✓ Implante Funcional:</span> Pronto para instalar imediatamente nos clientes!</li>
+                  <li><span class="text-amber-300 font-bold">🔧 Implante Danificado:</span> Precisa ser reparado antes da venda.</li>
+                  <li><span class="text-cyan-300 font-bold">⚙ Peças de Cromo:</span> Matéria-prima para consertar ou fabricar.</li>
+                </ul>
+              </div>
+              <div class="bg-slate-950/85 border border-amber-400/40 rounded-xl p-3">
+                <div class="font-display text-xs font-bold text-amber-300 mb-1.5">2. OFICINA DE CROMO</div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Use suas <strong class="text-cyan-300">Peças de Cromo ⚙</strong> para <strong class="text-yellow-300">Consertar</strong> implantes quebrados (mais barato!) ou <strong class="text-cyan-300">Fabricar</strong> implantes novos do zero quando o estoque acabar.
+                </p>
+              </div>
+              <div class="bg-slate-950/85 border border-emerald-400/40 rounded-xl p-3">
+                <div class="font-display text-xs font-bold text-emerald-300 mb-1.5">3. FILA DE PACIENTES</div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Clientes chegam pedindo implantes específicos. Atenda antes que o tempo acabe para ganhar <strong class="text-yellow-300">Créditos ₵</strong>. Clientes <strong class="text-yellow-300">👑 VIP</strong> pagam <strong class="text-yellow-300">2.5x</strong> mais!
+                </p>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        pill: '3. EQUIPE',
+        render: () => `
+          <div class="space-y-3">
+            <h3 class="font-display text-base sm:text-lg font-bold text-white">Especialistas & Sistema de Raridades</h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              A cada 15 segundos novos candidatos chegam na aba <strong class="text-fuchsia-300">Recrutamento</strong>. Quanto maior a raridade, maior a velocidade e os bônus:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="bg-slate-950/80 border border-cyan-500/30 rounded-lg p-2.5">
+                <div class="font-display text-xs font-bold text-cyan-300">🔍 BUSCADOR</div>
+                <div class="text-[11px] text-slate-300">Faz expedições idle trazendo peças e implantes.</div>
+              </div>
+              <div class="bg-slate-950/80 border border-amber-500/30 rounded-lg p-2.5">
+                <div class="font-display text-xs font-bold text-amber-300">🔧 CONSTRUTOR</div>
+                <div class="text-[11px] text-slate-300">Conserta danificados e fabrica novos automaticamente.</div>
+              </div>
+              <div class="bg-slate-950/80 border border-emerald-500/30 rounded-lg p-2.5">
+                <div class="font-display text-xs font-bold text-emerald-300">🩺 CIRURGIÃO</div>
+                <div class="text-[11px] text-slate-300">Opera clientes da fila e gera gorjetas extras.</div>
+              </div>
+              <div class="bg-slate-950/80 border border-pink-500/30 rounded-lg p-2.5">
+                <div class="font-display text-xs font-bold text-pink-400">📡 FIXER (BUSCADOR DE CLIENTES)</div>
+                <div class="text-[11px] text-slate-300">Atrai pacientes rápido e aumenta chance de VIPs.</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono-tech text-xs">
+              <div class="rounded-lg p-2 border rarity-common text-center">
+                <div class="font-bold text-slate-300">COMUM</div>
+                <div class="text-white font-bold">1.0x Efic.</div>
+              </div>
+              <div class="rounded-lg p-2 border rarity-rare text-center">
+                <div class="font-bold text-cyan-300">RARO</div>
+                <div class="text-white font-bold">1.6x Efic.</div>
+              </div>
+              <div class="rounded-lg p-2 border rarity-epic text-center">
+                <div class="font-bold text-fuchsia-300">ÉPICO</div>
+                <div class="text-white font-bold">2.6x Efic.</div>
+              </div>
+              <div class="rounded-lg p-2 border rarity-legendary text-center">
+                <div class="font-bold text-yellow-300">LENDÁRIO</div>
+                <div class="text-white font-bold">4.5x + Bônus ★</div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        pill: '4. INICIAR DEMO',
+        render: () => `
+          <div class="space-y-3.5">
+            <h3 class="font-display text-base sm:text-lg font-bold text-yellow-300">Expansão do Universo & Demo Interativa</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Na aba <strong class="text-yellow-300">Universo & Zonas</strong>, você reinveste seus lucros para expandir vagas de equipe, melhorar a <strong class="text-cyan-300">Antena de Recrutamento</strong> (atraindo Épicos e Lendários) e evoluir o distrito inteiro.
+            </p>
+            <div class="bg-cyan-950/35 border border-cyan-400/45 rounded-xl p-3.5 space-y-2">
+              <div class="font-display text-xs font-bold text-cyan-300">O QUE VAMOS FAZER NA DEMO GUIADA (5 PASSOS RÁPIDOS):</div>
+              <ol class="text-xs text-slate-200 space-y-1 list-decimal list-inside font-mono-tech">
+                <li>Executar uma <span class="text-cyan-300">Varredura Rápida</span> para coletar peças.</li>
+                <li><span class="text-yellow-300">Consertar ou Fabricar</span> um implante na Oficina.</li>
+                <li><span class="text-emerald-300">Operar</span> o primeiro paciente da fila para lucrar Créditos.</li>
+                <li>Contratar seu primeiro especialista na aba <span class="text-fuchsia-300">Recrutamento</span>.</li>
+                <li>Resgatar o bônus inicial de <span class="text-yellow-300">+₵150 e +5⚙</span>!</li>
+              </ol>
+            </div>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/90 border border-yellow-400/50 cursor-pointer hover:border-yellow-300 transition-colors">
+              <input id="briefingAgreeCheckbox" type="checkbox" ${briefingAgreed ? 'checked' : ''} onchange="toggleBriefingAgree(this.checked)"
+                class="mt-0.5 w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
+              <span class="text-xs sm:text-sm text-slate-100 leading-snug">
+                <strong>Li e concordo com os protocolos da CyberClinic</strong> — desejo iniciar a <span class="text-yellow-300 font-bold">Demo Interativa Guiada</span> na minha clínica.
+              </span>
+            </label>
+          </div>`
+      }
+    ];
+
+    function openBriefingOverlay(resetStep = true) {
+      if (resetStep) briefingStep = 0;
+      document.getElementById('briefingOverlay').classList.remove('hidden');
+      renderBriefingStep();
+    }
+
+    function renderBriefingStep() {
+      const content = document.getElementById('briefingStepContent');
+      const prevBtn = document.getElementById('btnBriefingPrev');
+      const nextBtn = document.getElementById('btnBriefingNext');
+      const counter = document.getElementById('briefingStepCounter');
+
+      BRIEFING_STEPS.forEach((s, idx) => {
+        const pill = document.getElementById('bStepPill-' + idx);
+        if (!pill) return;
+        pill.textContent = s.pill;
+        if (idx === briefingStep) {
+          pill.className = 'py-1.5 px-2 rounded-lg border text-[10px] sm:text-xs font-mono-tech font-bold text-center bg-cyan-500/25 border-cyan-400 text-cyan-200 shadow-[0_0_10px_rgba(0,240,255,0.25)]';
+        } else if (idx < briefingStep) {
+          pill.className = 'py-1.5 px-2 rounded-lg border text-[10px] sm:text-xs font-mono-tech font-bold text-center bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+        } else {
+          pill.className = 'py-1.5 px-2 rounded-lg border text-[10px] sm:text-xs font-mono-tech font-bold text-center bg-slate-900/70 border-slate-800 text-slate-500';
+        }
+      });
+
+      content.innerHTML = BRIEFING_STEPS[briefingStep].render();
+      counter.textContent = `PASSO ${briefingStep + 1} DE ${BRIEFING_STEPS.length}`;
+      prevBtn.disabled = briefingStep === 0;
+
+      if (briefingStep === BRIEFING_STEPS.length - 1) {
+        nextBtn.textContent = 'INICIAR DEMO INTERATIVA 🚀';
+        nextBtn.className = 'btn-cyber btn-green px-5 py-2 text-xs font-display';
+        nextBtn.disabled = !briefingAgreed;
+      } else {
+        nextBtn.textContent = 'PRÓXIMO ▶';
+        nextBtn.className = 'btn-cyber btn-gold px-5 py-2 text-xs font-display';
+        nextBtn.disabled = false;
+      }
+    }
+
+    function toggleBriefingAgree(checked) {
+      briefingAgreed = checked;
+      const nextBtn = document.getElementById('btnBriefingNext');
+      if (nextBtn && briefingStep === BRIEFING_STEPS.length - 1) {
+        nextBtn.disabled = !briefingAgreed;
+      }
+    }
+
+    function goToBriefingStep(idx) {
+      briefingStep = Math.max(0, Math.min(BRIEFING_STEPS.length - 1, idx));
+      SoundFX.scan();
+      renderBriefingStep();
+    }
+
+    function prevBriefingStep() {
+      if (briefingStep > 0) goToBriefingStep(briefingStep - 1);
+    }
+
+    function nextBriefingStep() {
+      if (briefingStep < BRIEFING_STEPS.length - 1) {
+        goToBriefingStep(briefingStep + 1);
+      } else if (briefingAgreed) {
+        try { localStorage.setItem(BRIEFING_KEY, '1'); } catch (e) {}
+        document.getElementById('briefingOverlay').classList.add('hidden');
+        SoundFX.hire();
+        startDemoTour();
+      }
+    }
+
+    function skipBriefingToGame() {
+      try { localStorage.setItem(BRIEFING_KEY, '1'); } catch (e) {}
+      document.getElementById('briefingOverlay').classList.add('hidden');
+      SoundFX.scan();
+    }
+
+    /* Tour Guiado / Demo Interativa em 5 Etapas */
+    const DEMO_TOUR_STEPS = [
+      {
+        title: 'Etapa 1: Coletar Peças na Varredura',
+        desc: 'Clique no botão destacado "VARREDURA RÁPIDA" para escanear o Setor 4 e coletar Peças de Cromo (⚙) e chance de implantes.',
+        hint: 'Ação: Clique em VARREDURA RÁPIDA',
+        targetId: 'tourTargetScan',
+        tab: 'ops',
+        allowManualNext: true
+      },
+      {
+        title: 'Etapa 2: Consertar ou Fabricar Implante',
+        desc: 'Na Oficina de Implantes destacada, clique em "CONSERTAR" (para restaurar o Olho Óptico danificado) ou "FABRICAR" para criar um pronto.',
+        hint: 'Ação: Conserte ou fabrique 1 implante',
+        targetId: 'tourTargetWorkshop',
+        tab: 'ops',
+        allowManualNext: true
+      },
+      {
+        title: 'Etapa 3: Operar Primeiro Paciente',
+        desc: 'Agora que você tem um implante funcional, clique em "OPERAR" no paciente da Fila de Clientes para ganhar Créditos (₵)!',
+        hint: 'Ação: Clique em OPERAR na fila',
+        targetId: 'tourTargetQueue',
+        tab: 'ops',
+        allowManualNext: true
+      },
+      {
+        title: 'Etapa 4: Contratar Especialista Idle',
+        desc: 'Abrimos a aba Recrutamento! Contrate um candidato (como um Buscador ou Construtor) para automatizar sua clínica.',
+        hint: 'Ação: Clique em CONTRATAR em um candidato',
+        targetId: 'tourTargetRecruit',
+        tab: 'recruit',
+        allowManualNext: true
+      },
+      {
+        title: 'Etapa 5: Demo Concluída — Império Liberado!',
+        desc: 'Você dominou o ciclo completo! Clique em concluir para receber seu pacote inicial de +₵150 e +5 Peças de Cromo.',
+        hint: 'Pronto para construir seu império!',
+        targetId: null,
+        tab: 'ops',
+        allowManualNext: true
+      }
+    ];
+
+    function clearTourHighlights() {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+    }
+
+    function startDemoTour() {
+      // Garante materiais mínimos para a demo fluir sem travar
+      if (state.inventory.optics.damaged === 0 && state.inventory.optics.functional === 0) {
+        state.inventory.optics.damaged = 1;
+      }
+      if (state.parts < 6) state.parts = 8;
+      if (clientQueue.length === 0) {
+        clientQueue.push({
+          uid: Date.now() + Math.random(),
+          label: 'Mercenário',
+          icon: '🔫',
+          implantId: 'optics',
+          isVip: false,
+          timeLeft: 60,
+          maxTime: 60
+        });
+      }
+      if (candidates.length === 0) initStarterCandidates();
+
+      demoTourState.active = true;
+      demoTourState.step = 0;
+      addLog('🚀 Demo Interativa iniciada! Siga os 5 passos guiados.', 'vip');
+      renderDemoTourStep();
+    }
+
+    function renderDemoTourStep() {
+      clearTourHighlights();
+      const card = document.getElementById('demoTourCard');
+      if (!demoTourState.active) {
+        card.classList.add('hidden');
+        return;
+      }
+      const s = DEMO_TOUR_STEPS[demoTourState.step];
+      if (s.tab && activeTab !== s.tab) {
+        switchMainTab(s.tab);
+      }
+
+      card.classList.remove('hidden');
+      document.getElementById('demoTourBadge').textContent = `DEMO GUIADA • ETAPA ${demoTourState.step + 1}/5`;
+      document.getElementById('demoTourTitle').textContent = s.title;
+      document.getElementById('demoTourDesc').textContent = s.desc;
+      document.getElementById('demoTourHint').textContent = s.hint;
+
+      const btn = document.getElementById('demoTourActionBtn');
+      if (demoTourState.step === DEMO_TOUR_STEPS.length - 1) {
+        btn.textContent = 'RESGATAR BÔNUS (+₵150) 🎁';
+        btn.className = 'btn-cyber btn-green px-3 py-1.5 text-[11px] font-display';
+      } else {
+        btn.textContent = 'PRÓXIMO PASSO ▶';
+        btn.className = 'btn-cyber btn-gold px-3 py-1.5 text-[11px] font-display';
+      }
+
+      if (s.targetId) {
+        const target = document.getElementById(s.targetId);
+        if (target) {
+          target.classList.add('tour-highlight');
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function notifyDemoProgress(expectedStep) {
+      if (!demoTourState.active || demoTourState.step !== expectedStep) return;
+      advanceDemoTour();
+    }
+
+    function advanceDemoTour() {
+      if (!demoTourState.active) return;
+      if (demoTourState.step < DEMO_TOUR_STEPS.length - 1) {
+        demoTourState.step++;
+        SoundFX.scan();
+        renderDemoTourStep();
+      } else {
+        endDemoTour(true);
+      }
+    }
+
+    function endDemoTour(withBonus = false) {
+      demoTourState.active = false;
+      clearTourHighlights();
+      document.getElementById('demoTourCard').classList.add('hidden');
+      if (withBonus) {
+        state.credits += 150;
+        state.parts += 5;
+        SoundFX.rareAlert();
+        addLog('🎁 Bônus da Demo resgatado: +₵150 e +5 Peças de Cromo! Bom jogo!', 'vip');
+        updateHUD();
+        renderActiveTab();
+      } else {
+        addLog('Tour guiado encerrado. Você pode reabri-lo em "📖 GUIA / DEMO" no topo.', 'info');
+      }
+    }
+
+    /* =========================================================================
+       4. UTILITÁRIOS E CÁLCULOS DE BÔNUS
+       ========================================================================= */
+    function fmt(n) {
+      if (!isFinite(n)) return '0';
+      if (n < 1000) return Math.floor(n).toString();
+      const u = ['K', 'M', 'B', 'T'];
+      let i = -1;
+      let v = n;
+      while (v >= 1000 && i < u.length - 1) { v /= 1000; i++; }
+      return v.toFixed(v < 10 ? 2 : 1) + u[i];
+    }
+
+    function getStaffByRole(roleId) {
+      return state.staff.filter(s => s.role === roleId);
+    }
+
+    function getRoleEfficiency(roleId) {
+      return getStaffByRole(roleId).reduce((acc, s) => acc + s.eff, 0);
+    }
+
+    function countLegendaryInRole(roleId) {
+      return getStaffByRole(roleId).filter(s => s.rarity === 'legendary').length;
+    }
+
+    function getUniverseSpeedMult() {
+      return state.universeLevel >= 4 ? 1.4 : 1.0;
+    }
+
+    function getUniverseSellMult() {
+      let m = 1.0;
+      if (state.universeLevel >= 2) m *= 1.3;
+      if (state.universeLevel >= 5) m *= 2.0;
+      return m;
+    }
+
+    function getUniverseLootMult() {
+      let m = 1.0;
+      if (state.universeLevel >= 3) m *= 1.4;
+      if (state.universeLevel >= 5) m *= 2.0;
+      return m;
+    }
+
+    function getActiveZone() {
+      return ZONES.find(z => z.id === state.activeZoneId) || ZONES[0];
+    }
+
+    function getUnlockedImplantIds() {
+      const ids = new Set(['optics']);
+      state.unlockedZones.forEach(zId => {
+        const z = ZONES.find(x => x.id === zId);
+        if (z) z.implants.forEach(i => ids.add(i));
+      });
+      return Array.from(ids);
+    }
+
+    function getRefreshCandidatesCost() {
+      return Math.max(25, Math.floor(45 * Math.pow(1.25, state.universeLevel - 1)));
+    }
+
+    function getSlotUpgradeCost() {
+      return Math.floor(180 * Math.pow(1.65, state.maxStaff - 4));
+    }
+
+    function getAntennaUpgradeCost() {
+      return Math.floor(220 * Math.pow(2.1, state.antennaLevel - 1));
+    }
+
+    function getQueueUpgradeCost() {
+      return Math.floor(160 * Math.pow(1.8, state.maxQueue - 4));
+    }
+
+    /* =========================================================================
+       5. FEEDBACK VISUAL (TEXTO FLUTUANTE & LOG)
+       ========================================================================= */
+    function floatText(x, y, text, color = '#00f0ff') {
+      const el = document.createElement('div');
+      el.className = 'floating-text text-xs sm:text-sm';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.color = color;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function addLog(msg, tone = 'info') {
+      const box = document.getElementById('eventLog');
+      if (!box) return;
+      const ts = new Date().toTimeString().slice(0, 8);
+      const colors = {
+        info: 'text-cyan-300',
+        loot: 'text-sky-300',
+        craft: 'text-amber-300',
+        sell: 'text-emerald-300',
+        vip: 'text-yellow-300 font-bold',
+        recruit: 'text-fuchsia-300 font-bold',
+        warn: 'text-pink-400'
+      };
+      const row = document.createElement('div');
+      row.innerHTML = `<span class="text-slate-600">[${ts}]</span> <span class="${colors[tone] || 'text-slate-300'}">${msg}</span>`;
+      box.appendChild(row);
+      while (box.children.length > 45) box.removeChild(box.firstChild);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* =========================================================================
+       6. SISTEMA DE RECRUTAMENTO (CANDIDATOS PERIÓDICOS & RARIDADES)
+       ========================================================================= */
+    function rollRarity(forceCommonOrRare = false) {
+      const r = Math.random() * 100;
+      if (forceCommonOrRare) {
+        return r < 30 ? 'rare' : 'common';
+      }
+      // Antena aumenta muito as chances de Raro/Épico/Lendário
+      const ant = state.antennaLevel - 1; // 0 a 5
+      const legChance = Math.min(18, 2 + ant * 3.2);
+      const epicChance = Math.min(30, 8 + ant * 4.5);
+      const rareChance = Math.min(42, 24 + ant * 3.5);
+
+      if (r < legChance) return 'legendary';
+      if (r < legChance + epicChance) return 'epic';
+      if (r < legChance + epicChance + rareChance) return 'rare';
+      return 'common';
+    }
+
+    function generateCandidate(forcedRole = null, starterMode = false) {
+      const roleKeys = Object.keys(ROLES);
+      const roleId = forcedRole || roleKeys[Math.floor(Math.random() * roleKeys.length)];
+      const role = ROLES[roleId];
+      const rarityId = rollRarity(starterMode);
+      const rarity = RARITIES[rarityId];
+
+      const name = `${FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)]} ${SURNAMES[Math.floor(Math.random() * SURNAMES.length)]}`;
+      const tierScale = 1 + (state.universeLevel - 1) * 0.45;
+      const cost = Math.floor(role.baseCost * rarity.costMult * (starterMode ? 0.85 : tierScale));
+
+      const maxTime = rarityId === 'legendary' ? 65 : rarityId === 'epic' ? 55 : 45;
+
+      return {
+        uid: Date.now() + Math.random(),
+        name,
+        role: roleId,
+        rarity: rarityId,
+        eff: rarity.mult,
+        cost,
+        timeLeft: maxTime,
+        maxTime
+      };
+    }
+
+    function spawnPeriodicCandidate(silent = false) {
+      if (candidates.length >= 6) {
+        // Remove o mais antigo se a sala estiver lotada
+        candidates.shift();
+      }
+      const cand = generateCandidate();
+      candidates.push(cand);
+
+      const rObj = RARITIES[cand.rarity];
+      const roleObj = ROLES[cand.role];
+
+      if (!silent) {
+        if (cand.rarity === 'legendary' || cand.rarity === 'epic') {
+          SoundFX.rareAlert();
+          unseenRareCandidate = true;
+          addLog(`★ CANDIDATO ${rObj.label.toUpperCase()} CHEGOU: ${cand.name} (${roleObj.name})!`, 'recruit');
+        } else {
+          addLog(`Novo candidato: ${cand.name} — ${roleObj.name} [${rObj.label}]`, 'info');
+        }
+      }
+
+      updateRecruitBadge();
+      if (activeTab === 'recruit') renderRecruitTab();
+    }
+
+    function initStarterCandidates() {
+      candidates = [
+        generateCandidate('searcher', true),
+        generateCandidate('surgeon', true),
+        generateCandidate('builder', true)
+      ];
+      updateRecruitBadge();
+    }
+
+    function refreshCandidatesPaid() {
+      const cost = getRefreshCandidatesCost();
+      if (state.credits < cost) return;
+      state.credits -= cost;
+      candidates = [
+        generateCandidate(),
+        generateCandidate(),
+        generateCandidate()
+      ];
+      nextCandidateIn = 15;
+      SoundFX.scan();
+      addLog(`Sinal de recrutamento disparado (-₵${fmt(cost)}). 3 novos candidatos chegaram!`, 'recruit');
+      if (candidates.some(c => c.rarity === 'epic' || c.rarity === 'legendary')) {
+        SoundFX.rareAlert();
+      }
+      updateHUD();
+      updateRecruitBadge();
+      renderRecruitTab();
+    }
+
+    function hireCandidate(uid) {
+      const idx = candidates.findIndex(c => c.uid === uid);
+      if (idx === -1) return;
+      const cand = candidates[idx];
+
+      if (state.staff.length >= state.maxStaff) {
+        addLog('Sem vagas na clínica! Demita alguém ou expanda as vagas na aba Universo.', 'warn');
+        return;
+      }
+      if (state.credits < cand.cost) return;
+
+      state.credits -= cand.cost;
+      state.staff.push({
+        uid: cand.uid,
+        name: cand.name,
+        role: cand.role,
+        rarity: cand.rarity,
+        eff: cand.eff
+      });
+      candidates.splice(idx, 1);
+
+      SoundFX.hire();
+      addLog(`Contratado: ${cand.name} (${ROLES[cand.role].name} ${RARITIES[cand.rarity].label} ${cand.eff}x)!`, 'recruit');
+      updateHUD();
+      updateRecruitBadge();
+      renderRecruitTab();
+      notifyDemoProgress(3);
+    }
+
+    function fireStaff(uid) {
+      const idx = state.staff.findIndex(s => s.uid === uid);
+      if (idx === -1) return;
+      const member = state.staff[idx];
+
+      openModal(
+        'DEMITIR FUNCIONÁRIO',
+        `Deseja dispensar <strong class="text-white">${member.name}</strong> (${ROLES[member.role].name} - ${RARITIES[member.rarity].label}) para liberar 1 vaga na clínica?`,
+        () => {
+          state.staff.splice(idx, 1);
+          addLog(`${member.name} foi dispensado da equipe.`, 'warn');
+          updateHUD();
+          renderRecruitTab();
+        }
+      );
+    }
+
+    function updateRecruitBadge() {
+      const badge = document.getElementById('recruitBadge');
+      if (!badge) return;
+      if (candidates.length > 0) {
+        badge.textContent = candidates.length;
+        badge.classList.remove('hidden');
+        const hasHigh = candidates.some(c => c.rarity === 'epic' || c.rarity === 'legendary');
+        badge.classList.toggle('bg-yellow-400', hasHigh);
+        badge.classList.toggle('text-black', hasHigh);
+        badge.classList.toggle('bg-pink-600', !hasHigh);
+        badge.classList.toggle('text-white', !hasHigh);
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================================
+       7. AÇÕES MANUAIS & CICLOS IDLE (BUSCA, OFICINA, CIRURGIA, FIXERS)
+       ========================================================================= */
+    function manualQuickScan(e) {
+      const zone = getActiveZone();
+      const partsFound = Math.max(2, Math.floor((2 + Math.random() * 3) * getUniverseLootMult()));
+      state.parts += partsFound;
+      SoundFX.scan();
+
+      let msg = `+${partsFound} ⚙`;
+      let color = '#00f0ff';
+
+      // Chance de achar implante básico/da zona na varredura manual
+      const roll = Math.random();
+      const impId = zone.implants[0];
+      const imp = IMPLANTS.find(i => i.id === impId);
+
+      if (roll < 0.08) {
+        state.inventory[impId].functional++;
+        msg += ` | +1 ${imp.name} Funcional!`;
+        color = '#00ff9d';
+        addLog(`Varredura achou ${imp.name} FUNCIONAL + ${partsFound} peças!`, 'loot');
+      } else if (roll < 0.28) {
+        state.inventory[impId].damaged++;
+        msg += ` | +1 ${imp.name} Danificado`;
+        color = '#facc15';
+        addLog(`Varredura achou ${imp.name} danificado + ${partsFound} peças.`, 'loot');
+      }
+
+      if (e && e.clientX) {
+        floatText(e.clientX + (Math.random() * 20 - 10), e.clientY - 12, msg, color);
+      }
+      spawnDronePulse();
+      updateHUD();
+      if (activeTab === 'ops') renderImplantsInventory();
+      notifyDemoProgress(0);
+    }
+
+    function runExpeditionCycle() {
+      const zone = getActiveZone();
+      const eff = getRoleEfficiency('searcher');
+      const legCount = countLegendaryInRole('searcher');
+      const lootMult = getUniverseLootMult();
+
+      // Peças de cromo escalam com a zona e eficiência
+      const baseParts = zone.partsMin + Math.random() * (zone.partsMax - zone.partsMin);
+      const partsGain = Math.max(1, Math.floor(baseParts * (1 + eff * 0.22) * lootMult));
+      state.parts += partsGain;
+      state.stats.expeditions++;
+
+      // Rola implantes (danificado ou funcional)
+      const rolls = (legCount > 0 && Math.random() < 0.35) ? 2 : 1;
+      const foundLabels = [];
+
+      for (let r = 0; r < rolls; r++) {
+        const impId = zone.implants[Math.floor(Math.random() * zone.implants.length)];
+        const imp = IMPLANTS.find(i => i.id === impId);
+        const funcChance = Math.min(0.75, zone.baseFuncChance + eff * 0.035 + legCount * 0.20);
+        const dmgChance = zone.baseDmgChance;
+        const p = Math.random();
+
+        if (p < funcChance) {
+          state.inventory[impId].functional++;
+          foundLabels.push(`1x ${imp.name} (Funcional)`);
+        } else if (p < funcChance + dmgChance) {
+          state.inventory[impId].damaged++;
+          foundLabels.push(`1x ${imp.name} (Danificado)`);
+        }
+      }
+
+      spawnDronePulse();
+      if (foundLabels.length > 0) {
+        addLog(`Expedição [${zone.name}]: +${partsGain}⚙ e ${foundLabels.join(', ')}`, 'loot');
+      } else {
+        addLog(`Expedição [${zone.name}]: +${partsGain} Peças de Cromo recuperadas.`, 'loot');
+      }
+    }
+
+    function repairImplant(impId, isAuto = false, e = null) {
+      const imp = IMPLANTS.find(i => i.id === impId);
+      const inv = state.inventory[impId];
+      if (!imp || inv.damaged <= 0) return false;
+
+      // Construtores economizam peças; Lendário tem 35% chance de custo zero
+      const builderEff = getRoleEfficiency('builder');
+      const legBuilders = countLegendaryInRole('builder');
+      const discount = isAuto ? Math.min(0.4, builderEff * 0.04) : 0;
+      let cost = Math.max(1, Math.ceil(imp.repairParts * (1 - discount)));
+      if (isAuto && legBuilders > 0 && Math.random() < 0.35) cost = 0;
+
+      if (state.parts < cost) return false;
+
+      state.parts -= cost;
+      inv.damaged--;
+      inv.functional++;
+      state.stats.repairs++;
+
+      if (!isAuto) {
+        SoundFX.repair();
+        if (e && e.clientX) floatText(e.clientX, e.clientY - 10, `CONCERTADO ✓`, '#00ff9d');
+        notifyDemoProgress(1);
+      }
+      addLog(`${isAuto ? '[Construtor]' : '[Manual]'} ${imp.name} consertado (${cost === 0 ? 'GRÁTIS ★' : `-${cost}⚙`}).`, 'craft');
+      return true;
+    }
+
+    function craftImplant(impId, isAuto = false, e = null) {
+      const imp = IMPLANTS.find(i => i.id === impId);
+      if (!imp) return false;
+
+      const builderEff = getRoleEfficiency('builder');
+      const legBuilders = countLegendaryInRole('builder');
+      const discount = isAuto ? Math.min(0.4, builderEff * 0.04) : 0;
+      let cost = Math.max(2, Math.ceil(imp.craftParts * (1 - discount)));
+      if (isAuto && legBuilders > 0 && Math.random() < 0.35) cost = 0;
+
+      if (state.parts < cost) return false;
+
+      state.parts -= cost;
+      state.inventory[impId].functional++;
+      state.stats.crafts++;
+
+      if (!isAuto) {
+        SoundFX.repair();
+        if (e && e.clientX) floatText(e.clientX, e.clientY - 10, `+1 ${imp.name}`, imp.color);
+        notifyDemoProgress(1);
+      }
+      addLog(`${isAuto ? '[Construtor]' : '[Manual]'} Fabricou ${imp.name} do zero (${cost === 0 ? 'GRÁTIS ★' : `-${cost}⚙`}).`, 'craft');
+      return true;
+    }
+
+    function runBuilderCycle() {
+      // Prioridade 1: Consertar o implante danificado de maior tier que puder pagar
+      for (let i = IMPLANTS.length - 1; i >= 0; i--) {
+        const imp = IMPLANTS[i];
+        if (state.inventory[imp.id].damaged > 0) {
+          if (repairImplant(imp.id, true)) return;
+        }
+      }
+      // Prioridade 2: Fabricar um implante que algum cliente esteja pedindo (ou o melhor da zona ativa)
+      const neededClient = clientQueue.find(c => state.inventory[c.implantId].functional === 0);
+      if (neededClient && craftImplant(neededClient.implantId, true)) return;
+
+      const zone = getActiveZone();
+      const targetId = zone.implants[zone.implants.length - 1];
+      craftImplant(targetId, true);
+    }
+
+    function spawnClient(fromFixer = false) {
+      if (clientQueue.length >= state.maxQueue) return;
+
+      const unlockedIds = getUnlockedImplantIds();
+      // Prefere implantes que o jogador já tem ou da zona ativa
+      const zone = getActiveZone();
+      const pool = Math.random() < 0.72 ? zone.implants : unlockedIds;
+      const implantId = pool[Math.floor(Math.random() * pool.length)];
+
+      const fixerEff = getRoleEfficiency('fixer');
+      const legFixers = countLegendaryInRole('fixer');
+      const vipChance = Math.min(0.75, 0.08 + (fromFixer ? fixerEff * 0.07 : 0) + legFixers * 0.25);
+      const isVip = Math.random() < vipChance;
+
+      const arch = CLIENT_TYPES[Math.floor(Math.random() * CLIENT_TYPES.length)];
+      const maxTime = isVip ? 55 : 42;
+
+      clientQueue.push({
+        uid: Date.now() + Math.random(),
+        label: isVip ? `VIP ${arch.label}` : arch.label,
+        icon: isVip ? '👑' : arch.icon,
+        implantId,
+        isVip,
+        timeLeft: maxTime,
+        maxTime
+      });
+
+      if (isVip) {
+        addLog(`👑 Cliente VIP chegou querendo ${IMPLANTS.find(i => i.id === implantId).name} (Paga 2.5x)!`, 'vip');
+      }
+    }
+
+    function getClientPay(client, isAuto = false) {
+      const imp = IMPLANTS.find(i => i.id === client.implantId);
+      const surgeonEff = getRoleEfficiency('surgeon');
+      const legSurgeons = countLegendaryInRole('surgeon');
+      const vipMult = client.isVip ? 2.5 : 1.0;
+      const tipMult = 1 + (isAuto ? surgeonEff * 0.08 : 0) + (legSurgeons * 0.40);
+      return Math.floor(imp.sellCredits * vipMult * tipMult * getUniverseSellMult());
+    }
+
+    function serveClient(uid, isAuto = false, e = null) {
+      const idx = clientQueue.findIndex(c => c.uid === uid);
+      if (idx === -1) return false;
+      const client = clientQueue[idx];
+      if (state.inventory[client.implantId].functional <= 0) return false;
+
+      state.inventory[client.implantId].functional--;
+      const pay = getClientPay(client, isAuto);
+      state.credits += pay;
+      state.stats.totalEarned += pay;
+      state.stats.surgeries++;
+      clientQueue.splice(idx, 1);
+
+      if (!isAuto) {
+        SoundFX.sell();
+        if (e && e.clientX) floatText(e.clientX, e.clientY - 12, `+₵${fmt(pay)}`, '#facc15');
+        notifyDemoProgress(2);
+      }
+      const impName = IMPLANTS.find(i => i.id === client.implantId).name;
+      addLog(`${isAuto ? '[Cirurgião]' : '[Manual]'} Instalou ${impName} em ${client.label} (+₵${fmt(pay)}).`, client.isVip ? 'vip' : 'sell');
+      return true;
+    }
+
+    function runSurgeonCycle() {
+      // Prioriza clientes VIP que podem ser atendidos
+      const vipIdx = clientQueue.findIndex(c => c.isVip && state.inventory[c.implantId].functional > 0);
+      if (vipIdx !== -1) {
+        serveClient(clientQueue[vipIdx].uid, true);
+        return;
+      }
+      const normalIdx = clientQueue.findIndex(c => state.inventory[c.implantId].functional > 0);
+      if (normalIdx !== -1) {
+        serveClient(clientQueue[normalIdx].uid, true);
+      }
+    }
+
+    /* =========================================================================
+       8. UNIVERSO, ZONAS & MELHORIAS
+       ========================================================================= */
+    function unlockOrSelectZone(zoneId) {
+      const z = ZONES.find(x => x.id === zoneId);
+      if (!z) return;
+
+      if (state.unlockedZones.includes(zoneId)) {
+        state.activeZoneId = zoneId;
+        SoundFX.scan();
+        addLog(`Equipe de busca redirecionada para: ${z.name}.`, 'info');
+      } else {
+        if (state.credits < z.unlockCost) return;
+        state.credits -= z.unlockCost;
+        state.unlockedZones.push(zoneId);
+        state.activeZoneId = zoneId;
+        SoundFX.hire();
+        addLog(`Nova Zona Desbloqueada: ${z.name}!`, 'recruit');
+      }
+      updateHUD();
+      renderUniverseTab();
+    }
+
+    function upgradeStaffSlots() {
+      if (state.maxStaff >= 20) return;
+      const cost = getSlotUpgradeCost();
+      if (state.credits < cost) return;
+      state.credits -= cost;
+      state.maxStaff++;
+      SoundFX.hire();
+      addLog(`Clínica expandida! Vagas de equipe aumentadas para ${state.maxStaff}.`, 'recruit');
+      updateHUD();
+      renderUniverseTab();
+    }
+
+    function upgradeAntenna() {
+      if (state.antennaLevel >= 6) return;
+      const cost = getAntennaUpgradeCost();
+      if (state.credits < cost) return;
+      state.credits -= cost;
+      state.antennaLevel++;
+      SoundFX.rareAlert();
+      addLog(`Antena de Recrutamento Nv.${state.antennaLevel}! Maiores chances de Épicos e Lendários.`, 'recruit');
+      updateHUD();
+      renderUniverseTab();
+    }
+
+    function upgradeClientQueue() {
+      if (state.maxQueue >= 10) return;
+      const cost = getQueueUpgradeCost();
+      if (state.credits < cost) return;
+      state.credits -= cost;
+      state.maxQueue++;
+      SoundFX.hire();
+      addLog(`Sala de Espera ampliada! Fila máxima: ${state.maxQueue} clientes.`, 'info');
+      updateHUD();
+      renderUniverseTab();
+    }
+
+    function upgradeUniverse(targetLevel) {
+      const u = UNIVERSE_LEVELS.find(x => x.level === targetLevel);
+      if (!u || state.universeLevel !== targetLevel - 1 || state.credits < u.cost) return;
+      state.credits -= u.cost;
+      state.universeLevel = targetLevel;
+      SoundFX.rareAlert();
+      addLog(`🌆 UNIVERSO EVOLUÍDO: ${u.name}! (${u.bonus})`, 'vip');
+      updateHUD();
+      renderUniverseTab();
+    }
+
+    /* =========================================================================
+       9. RENDERIZAÇÃO DAS ABAS & HUD
+       ========================================================================= */
+    function switchMainTab(tab) {
+      activeTab = tab;
+      ['ops', 'recruit', 'universe'].forEach(t => {
+        document.getElementById('tabPanel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tabBtn-' + t);
+        btn.classList.toggle('active', t === tab);
+        btn.classList.toggle('text-slate-400', t !== tab);
+      });
+      if (tab === 'recruit') unseenRareCandidate = false;
+      renderActiveTab();
+    }
+
+    function updateHUD() {
+      document.getElementById('hudCredits').textContent = fmt(state.credits);
+      document.getElementById('hudParts').textContent = fmt(state.parts);
+      document.getElementById('hudStaff').textContent = `${state.staff.length}/${state.maxStaff}`;
+
+      const univ = UNIVERSE_LEVELS[state.universeLevel - 1];
+      const zone = getActiveZone();
+      document.getElementById('hudUniverseBadge').textContent = univ.short;
+      document.getElementById('hudActiveZone').textContent = `ZONA: ${zone.name.toUpperCase()}`;
+      document.getElementById('canvasDistrictLabel').textContent = univ.name.toUpperCase();
+      document.getElementById('canvasBonusLabel').textContent = univ.bonus.toUpperCase();
+      document.getElementById('canvasDroneStatus').textContent = `${getStaffByRole('searcher').length} BUSCADOR(ES) EM CAMPO`;
+
+      // Atualiza monitores dos 4 setores
+      ['searcher', 'builder', 'surgeon', 'fixer'].forEach(roleId => {
+        const count = getStaffByRole(roleId).length;
+        const eff = getRoleEfficiency(roleId);
+        document.getElementById('monCount-' + roleId).textContent = `(${count} | ${eff.toFixed(1)}x)`;
+        document.getElementById('monBar-' + roleId).style.width = Math.min(100, sectorProg[roleId] * 100) + '%';
+
+        const stateEl = document.getElementById('monState-' + roleId);
+        if (count === 0) {
+          stateEl.textContent = roleId === 'fixer' ? 'TRÁFEGO NATURAL' : 'SEM EQUIPE';
+          stateEl.className = 'font-mono-tech text-[10px] text-slate-500';
+        } else {
+          if (roleId === 'surgeon' && !clientQueue.some(c => state.inventory[c.implantId].functional > 0)) {
+            stateEl.textContent = 'AGUARDANDO CLIENTE/ESTOQUE';
+            stateEl.className = 'font-mono-tech text-[10px] text-amber-400';
+          } else if (roleId === 'fixer' && clientQueue.length >= state.maxQueue) {
+            stateEl.textContent = 'FILA LOTADA';
+            stateEl.className = 'font-mono-tech text-[10px] text-amber-400';
+          } else {
+            stateEl.textContent = 'OPERANDO';
+            stateEl.className = 'font-mono-tech text-[10px] text-emerald-400';
+          }
+        }
+      });
+
+      // Barra de expedição na aba ops
+      const opsBar = document.getElementById('opsExpeditionBar');
+      if (opsBar) {
+        opsBar.style.width = Math.min(100, sectorProg.searcher * 100) + '%';
+        document.getElementById('opsZoneTitle').textContent = zone.name;
+        const lootNames = zone.implants.map(id => IMPLANTS.find(i => i.id === id).name).join(', ');
+        document.getElementById('opsZoneLootInfo').textContent = `Loot: ${zone.partsMin}-${zone.partsMax}⚙ + ${lootNames} (Danificado ou Funcional)`;
+        document.getElementById('opsExpeditionSpeed').textContent = `${getRoleEfficiency('searcher').toFixed(1)}x`;
+      }
+    }
+
+    function renderImplantsInventory() {
+      const container = document.getElementById('implantsInventoryList');
+      if (!container) return;
+      const unlockedIds = getUnlockedImplantIds();
+
+      container.innerHTML = IMPLANTS.map(imp => {
+        const inv = state.inventory[imp.id];
+        const unlocked = unlockedIds.includes(imp.id) || inv.functional > 0 || inv.damaged > 0;
+        const canRepair = inv.damaged > 0 && state.parts >= imp.repairParts;
+        const canCraft = unlocked && state.parts >= imp.craftParts;
+        const sellBase = Math.floor(imp.sellCredits * getUniverseSellMult());
+
+        if (!unlocked) {
+          return `
+            <div class="bg-slate-950/50 border border-slate-800/80 rounded-xl p-2.5 flex items-center justify-between opacity-50">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl grayscale">${imp.icon}</span>
+                <div>
+                  <div class="font-display text-xs font-bold text-slate-400">${imp.name}</div>
+                  <div class="text-[10px] font-mono-tech text-slate-500">Desbloqueie zonas avançadas para encontrar</div>
+                </div>
+              </div>
+              <span class="font-mono-tech text-[10px] text-slate-500">BLOQUEADO</span>
+            </div>`;
+        }
+
+        return `
+          <div class="bg-slate-900/85 border border-cyan-500/20 rounded-xl p-2.5 hover:border-cyan-400/45 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-slate-950 border flex items-center justify-center text-lg" style="border-color:${imp.color}66">
+                  ${imp.icon}
+                </div>
+                <div>
+                  <div class="font-display text-xs sm:text-sm font-bold text-white leading-tight">${imp.name}</div>
+                  <div class="font-mono-tech text-[10px] text-yellow-300">Cirurgia: ~₵${fmt(sellBase)}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 font-mono-tech text-xs">
+                <div class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300" title="Prontos para instalar">
+                  ✓ ${inv.functional}
+                </div>
+                <div class="px-2 py-0.5 rounded bg-amber-950/70 border border-amber-500/40 text-amber-300" title="Precisam de conserto">
+                  🔧 ${inv.damaged}
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="repairImplant('${imp.id}', false, event); renderImplantsInventory(); updateHUD();" ${canRepair ? '' : 'disabled'}
+                class="btn-cyber btn-gold py-1.5 px-2 text-[11px] font-mono-tech">
+                CONSERTAR (-${imp.repairParts}⚙)
+              </button>
+              <button onclick="craftImplant('${imp.id}', false, event); renderImplantsInventory(); updateHUD();" ${canCraft ? '' : 'disabled'}
+                class="btn-cyber btn-cyan py-1.5 px-2 text-[11px] font-mono-tech">
+                FABRICAR (-${imp.craftParts}⚙)
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderClientQueue() {
+      const container = document.getElementById('clientQueueList');
+      const counter = document.getElementById('clientQueueCount');
+      if (counter) counter.textContent = `${clientQueue.length}/${state.maxQueue}`;
+      if (!container) return;
+
+      if (clientQueue.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-3 border border-dashed border-slate-700 rounded-xl text-xs font-mono-tech text-slate-500">
+            Nenhum cliente na sala de espera...<br/>Contrate <span class="text-pink-400">Fixers</span> para atrair clientes e VIPs!
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = clientQueue.map(c => {
+        const imp = IMPLANTS.find(i => i.id === c.implantId);
+        const hasStock = state.inventory[c.implantId].functional > 0;
+        const pay = getClientPay(c, false);
+        const pct = Math.max(0, (c.timeLeft / c.maxTime) * 100);
+
+        return `
+          <div class="rounded-xl p-2.5 border transition-all ${c.isVip ? 'bg-yellow-950/30 border-yellow-400/70 shadow-[0_0_12px_rgba(250,204,21,0.14)]' : 'bg-slate-900/90 border-slate-700/80'} ${hasStock ? 'ring-1 ring-emerald-400/40' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${c.icon}</span>
+                <div>
+                  <div class="text-xs font-bold ${c.isVip ? 'text-yellow-300' : 'text-white'}">${c.label}</div>
+                  <div class="text-[11px] text-slate-300">Quer: <span class="font-bold" style="color:${imp.color}">${imp.icon} ${imp.name}</span></div>
+                </div>
+              </div>
+              <div class="font-mono-tech text-xs font-bold text-yellow-300">₵${fmt(pay)}</div>
+            </div>
+            <div class="mt-2 flex items-center gap-2">
+              <div class="flex-1 h-1.5 bg-slate-950 rounded-full overflow-hidden">
+                <div class="h-full ${pct < 30 ? 'bg-pink-500' : c.isVip ? 'bg-yellow-400' : 'bg-cyan-400'}" style="width:${pct}%"></div>
+              </div>
+              <button onclick="serveClient(${c.uid}, false, event); renderClientQueue(); renderImplantsInventory(); updateHUD();" ${hasStock ? '' : 'disabled'}
+                class="btn-cyber ${hasStock ? 'btn-green' : 'bg-slate-800 text-slate-500 border border-slate-700'} px-2.5 py-1 text-[10px] font-display">
+                ${hasStock ? 'OPERAR' : 'SEM ESTOQUE'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRecruitTab() {
+      const candGrid = document.getElementById('candidatesGrid');
+      const teamGrid = document.getElementById('teamByRoleGrid');
+      const refreshBtn = document.getElementById('btnRefreshCandidates');
+      const timerEl = document.getElementById('nextCandidateTimer');
+      const teamHeader = document.getElementById('teamCountHeader');
+
+      if (timerEl) timerEl.textContent = `${Math.ceil(nextCandidateIn)}s`;
+      if (teamHeader) teamHeader.textContent = `${state.staff.length}/${state.maxStaff}`;
+
+      if (refreshBtn) {
+        const refCost = getRefreshCandidatesCost();
+        refreshBtn.textContent = `ATUALIZAR (₵${fmt(refCost)})`;
+        refreshBtn.disabled = state.credits < refCost;
+      }
+
+      if (candGrid) {
+        if (candidates.length === 0) {
+          candGrid.innerHTML = `<div class="col-span-full text-center py-6 text-xs font-mono-tech text-slate-500">Aguardando novos candidatos chegarem...</div>`;
+        } else {
+          candGrid.innerHTML = candidates.map(c => {
+            const r = RARITIES[c.rarity];
+            const role = ROLES[c.role];
+            const canHire = state.credits >= c.cost && state.staff.length < state.maxStaff;
+            const pct = Math.max(0, (c.timeLeft / c.maxTime) * 100);
+
+            return `
+              <div class="rounded-xl p-3 border flex flex-col justify-between gap-2 ${r.cardClass}">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-display text-xs font-bold text-white">${c.name}</div>
+                      <div class="text-xs font-semibold ${role.color} mt-0.5">${role.icon} ${role.name}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono-tech font-bold border ${r.badgeClass}">
+                      ${r.label.toUpperCase()} ${r.mult.toFixed(1)}x
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-slate-300/90 mt-1.5 leading-snug">${role.desc}</p>
+                  ${c.rarity === 'legendary' ? `<div class="mt-1.5 text-[10px] font-mono-tech text-yellow-300 bg-yellow-400/10 border border-yellow-400/40 rounded px-2 py-1">★ ${role.legendaryBonus}</div>` : ''}
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[10px] font-mono-tech text-slate-400 mb-1">
+                    <span>Tempo restante</span>
+                    <span>${Math.ceil(c.timeLeft)}s</span>
+                  </div>
+                  <div class="h-1 bg-black/50 rounded-full overflow-hidden mb-2.5">
+                    <div class="h-full" style="width:${pct}%; background:${r.hex}"></div>
+                  </div>
+                  <button onclick="hireCandidate(${c.uid})" ${canHire ? '' : 'disabled'}
+                    class="btn-cyber ${c.rarity === 'legendary' ? 'btn-gold' : 'btn-cyan'} w-full py-1.5 text-xs font-mono-tech">
+                    ${state.staff.length >= state.maxStaff ? 'SEM VAGAS' : `CONTRATAR (₵${fmt(c.cost)})`}
+                  </button>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      if (teamGrid) {
+        teamGrid.innerHTML = Object.values(ROLES).map(role => {
+          const members = getStaffByRole(role.id);
+          const totalEff = getRoleEfficiency(role.id);
+
+          return `
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3">
+              <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-800">
+                <div class="font-display text-xs font-bold ${role.color}">${role.icon} ${role.name} (${members.length})</div>
+                <span class="font-mono-tech text-[11px] text-slate-300">Eficiência: <strong class="text-white">${totalEff.toFixed(1)}x</strong></span>
+              </div>
+              <div class="space-y-1.5">
+                ${members.length === 0
+                  ? `<div class="text-[11px] font-mono-tech text-slate-500 py-2 text-center">Nenhum ${role.name.toLowerCase()} contratado</div>`
+                  : members.map(m => {
+                      const r = RARITIES[m.rarity];
+                      return `
+                        <div class="flex items-center justify-between gap-2 bg-slate-900/90 border rounded-lg px-2.5 py-1.5" style="border-color:${r.hex}55">
+                          <div>
+                            <div class="text-xs font-bold text-white">${m.name}</div>
+                            <div class="font-mono-tech text-[10px] ${r.textClass}">${r.label} • ${m.eff.toFixed(1)}x</div>
+                          </div>
+                          <button onclick="fireStaff(${m.uid})" class="btn-cyber btn-magenta px-2 py-1 text-[10px] font-mono-tech">
+                            DEMITIR
+                          </button>
+                        </div>`;
+                    }).join('')
+                }
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function renderUniverseTab() {
+      // 1. Zonas
+      const zContainer = document.getElementById('zonesList');
+      if (zContainer) {
+        zContainer.innerHTML = ZONES.map(z => {
+          const unlocked = state.unlockedZones.includes(z.id);
+          const isActive = state.activeZoneId === z.id;
+          const canBuy = !unlocked && state.credits >= z.unlockCost;
+          const impNames = z.implants.map(id => IMPLANTS.find(i => i.id === id).name).join(' + ');
+
+          return `
+            <div class="rounded-xl p-3 border transition-all ${isActive ? 'bg-cyan-950/35 border-cyan-400 shadow-[0_0_14px_rgba(0,240,255,0.18)]' : unlocked ? 'bg-slate-900/80 border-slate-700' : 'bg-slate-950/70 border-slate-800 opacity-80'}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-display text-xs font-bold ${isActive ? 'text-cyan-300' : 'text-white'}">${z.name}</div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${z.desc}</p>
+                  <div class="font-mono-tech text-[10px] text-cyan-300 mt-1">⚙ ${z.partsMin}-${z.partsMax} | Implantes: ${impNames}</div>
+                </div>
+                <button onclick="unlockOrSelectZone('${z.id}')" ${(!unlocked && !canBuy) || isActive ? 'disabled' : ''}
+                  class="btn-cyber ${isActive ? 'btn-green' : unlocked ? 'btn-cyan' : 'btn-gold'} px-3 py-1.5 text-[10px] font-mono-tech whitespace-nowrap">
+                  ${isActive ? 'EXPLORANDO ✓' : unlocked ? 'ATIVAR' : `₵${fmt(z.unlockCost)}`}
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // 2. Melhorias da Clínica
+      const upGrid = document.getElementById('clinicUpgradesGrid');
+      if (upGrid) {
+        const slotCost = getSlotUpgradeCost();
+        const antCost = getAntennaUpgradeCost();
+        const qCost = getQueueUpgradeCost();
+
+        upGrid.innerHTML = `
+          <div class="bg-slate-900/85 border border-fuchsia-500/35 rounded-xl p-3 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="font-display text-xs font-bold text-fuchsia-300">👥 VAGAS DE EQUIPE</div>
+              <div class="text-[11px] text-slate-300 mt-1">Permite contratar mais especialistas simultaneamente.</div>
+              <div class="font-mono-tech text-xs text-white mt-1.5">Atual: <strong>${state.maxStaff}</strong> / 20</div>
+            </div>
+            <button onclick="upgradeStaffSlots()" ${state.maxStaff >= 20 || state.credits < slotCost ? 'disabled' : ''} class="btn-cyber btn-magenta w-full py-2 text-xs font-mono-tech">
+              ${state.maxStaff >= 20 ? 'MÁXIMO' : `EXPANDIR +1 (₵${fmt(slotCost)})`}
+            </button>
+          </div>
+
+          <div class="bg-slate-900/85 border border-cyan-500/35 rounded-xl p-3 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="font-display text-xs font-bold text-cyan-300">📡 ANTENA RECRUTAMENTO</div>
+              <div class="text-[11px] text-slate-300 mt-1">Aumenta a chance de candidatos Raros, Épicos e Lendários.</div>
+              <div class="font-mono-tech text-xs text-white mt-1.5">Nível: <strong>${state.antennaLevel}</strong> / 6</div>
+            </div>
+            <button onclick="upgradeAntenna()" ${state.antennaLevel >= 6 || state.credits < antCost ? 'disabled' : ''} class="btn-cyber btn-cyan w-full py-2 text-xs font-mono-tech">
+              ${state.antennaLevel >= 6 ? 'MÁXIMO' : `MELHORAR (₵${fmt(antCost)})`}
+            </button>
+          </div>
+
+          <div class="bg-slate-900/85 border border-emerald-500/35 rounded-xl p-3 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="font-display text-xs font-bold text-emerald-300">🪑 SALA DE ESPERA</div>
+              <div class="text-[11px] text-slate-300 mt-1">Aumenta o limite de clientes aguardando na fila.</div>
+              <div class="font-mono-tech text-xs text-white mt-1.5">Capacidade: <strong>${state.maxQueue}</strong> / 10</div>
+            </div>
+            <button onclick="upgradeClientQueue()" ${state.maxQueue >= 10 || state.credits < qCost ? 'disabled' : ''} class="btn-cyber btn-green w-full py-2 text-xs font-mono-tech">
+              ${state.maxQueue >= 10 ? 'MÁXIMO' : `AMPLIAR +1 (₵${fmt(qCost)})`}
+            </button>
+          </div>`;
+      }
+
+      // 3. Níveis do Universo
+      const uList = document.getElementById('universeLevelsList');
+      if (uList) {
+        uList.innerHTML = UNIVERSE_LEVELS.map(u => {
+          const done = state.universeLevel >= u.level;
+          const next = state.universeLevel === u.level - 1;
+          const canBuy = next && state.credits >= u.cost;
+
+          return `
+            <div class="rounded-xl p-3 border flex flex-wrap items-center justify-between gap-2 ${done ? 'bg-emerald-950/25 border-emerald-500/45' : next ? 'bg-slate-900/90 border-yellow-400/60' : 'bg-slate-950/60 border-slate-800 opacity-55'}">
+              <div>
+                <div class="font-display text-xs font-bold ${done ? 'text-emerald-300' : next ? 'text-yellow-300' : 'text-slate-400'}">
+                  NV.${u.level} // ${u.name}
+                </div>
+                <div class="text-[11px] text-slate-300">${u.desc}</div>
+                <div class="font-mono-tech text-[10px] text-cyan-300 mt-0.5">★ ${u.bonus}</div>
+              </div>
+              ${done
+                ? `<span class="font-mono-tech text-[11px] text-emerald-300 px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40">CONSTRUÍDO ✓</span>`
+                : next
+                  ? `<button onclick="upgradeUniverse(${u.level})" ${canBuy ? '' : 'disabled'} class="btn-cyber btn-gold px-3.5 py-2 text-xs font-mono-tech">EVOLUIR (₵${fmt(u.cost)})</button>`
+                  : `<span class="font-mono-tech text-[10px] text-slate-500">BLOQUEADO</span>`
+              }
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function renderActiveTab() {
+      if (activeTab === 'ops') {
+        renderImplantsInventory();
+        renderClientQueue();
+      } else if (activeTab === 'recruit') {
+        renderRecruitTab();
+      } else if (activeTab === 'universe') {
+        renderUniverseTab();
+      }
+    }
+
+    /* =========================================================================
+       10. CANVAS EVOLUTIVO CYBERPUNK (CHUVA, NEON, DRONES DE BUSCA, CARROS)
+       ========================================================================= */
+    const canvas = document.getElementById('cityCanvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 360, ch = 250;
+
+    const rain = Array.from({ length: 65 }, () => ({
+      x: Math.random(), y: Math.random(), len: 9 + Math.random() * 12, spd: 0.45 + Math.random() * 0.45,
+      c: Math.random() > 0.35 ? 'rgba(0, 240, 255, 0.35)' : 'rgba(255, 0, 110, 0.28)'
+    }));
+
+    const cars = Array.from({ length: 8 }, () => ({
+      x: Math.random(), y: 0.22 + Math.random() * 0.38,
+      spd: (0.05 + Math.random() * 0.08) * (Math.random() > 0.5 ? 1 : -1),
+      c: Math.random() > 0.5 ? '#00f0ff' : '#ff006e'
+    }));
+
+    // Drones de expedição saindo/voltando da clínica
+    const drones = [];
+    function spawnDronePulse() {
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      drones.push({
+        x: cw * 0.5,
+        y: ch * 0.65,
+        vx: dir * (1.2 + Math.random() * 1.4),
+        vy: -(0.7 + Math.random() * 0.9),
+        life: 1.0
+      });
+    }
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvasWrapper');
+      if (!wrap) return;
+      const r = wrap.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      cw = r.width;
+      ch = r.height;
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawCity(now) {
+      const t = now * 0.001;
+      const lvl = state.universeLevel;
+
+      // Céu gradiente
+      const sky = ctx.createLinearGradient(0, 0, 0, ch);
+      if (lvl >= 5) {
+        sky.addColorStop(0, '#040114');
+        sky.addColorStop(0.55, '#190b38');
+        sky.addColorStop(1, '#260b2c');
+      } else if (lvl >= 3) {
+        sky.addColorStop(0, '#050814');
+        sky.addColorStop(1, '#1c0c29');
+      } else {
+        sky.addColorStop(0, '#04060d');
+        sky.addColorStop(1, '#0c1526');
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Nível 5: Metrópole Orbital
+      if (lvl >= 5) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.4)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(cw * 0.5, ch * 0.14, cw * 0.4, 16, -0.06, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(0, 240, 255, 0.25)';
+        ctx.fillRect(cw * 0.5 - 2.5, ch * 0.12, 5, ch * 0.68);
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillRect(cw * 0.5 - 18, ch * 0.11, 36, 6);
+        ctx.restore();
+      }
+
+      // Nível 4+: Torres Megacorp
+      if (lvl >= 4) {
+        const towers = [
+          { x: 0.05, w: 0.14, h: 0.68, a: '#00f0ff' },
+          { x: 0.21, w: 0.13, h: 0.78, a: '#ff006e' },
+          { x: 0.66, w: 0.14, h: 0.80, a: '#facc15' },
+          { x: 0.82, w: 0.13, h: 0.65, a: '#d946ef' }
+        ];
+        towers.forEach(tw => {
+          const tx = cw * tw.x, ty = ch * (1 - tw.h), twW = cw * tw.w, twH = ch * tw.h;
+          ctx.fillStyle = '#0e1529';
+          ctx.fillRect(tx, ty, twW, twH);
+          ctx.fillStyle = tw.a;
+          ctx.fillRect(tx, ty, twW, 2);
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.22)';
+          for (let y = ty + 10; y < ch - 45; y += 12) {
+            for (let x = tx + 5; x < tx + twW - 7; x += 9) {
+              if ((Math.floor(x + y) % 3) !== 0) ctx.fillRect(x, y, 4, 4);
+            }
+          }
+        });
+      }
+
+      // Nível 3+: Carros voadores & Holograma
+      if (lvl >= 3) {
+        cars.forEach(car => {
+          car.x += car.spd * 0.016;
+          if (car.x > 1.1) car.x = -0.1;
+          if (car.x < -0.1) car.x = 1.1;
+          ctx.fillStyle = car.c;
+          ctx.fillRect(car.x * cw, car.y * ch, 10, 2);
+        });
+      }
+
+      // Chão / Asfalto
+      const groundY = ch * 0.82;
+      ctx.fillStyle = '#080c17';
+      ctx.fillRect(0, groundY, cw, ch - groundY);
+
+      // Prédio da Clínica Central
+      const cW = Math.min(130, cw * 0.36);
+      const cH = lvl >= 4 ? 118 : lvl >= 2 ? 96 : 74;
+      const cX = (cw - cW) / 2;
+      const cY = groundY - cH;
+
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = lvl >= 2 ? '#00f0ff' : 'rgba(0, 240, 255, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(cX, cY, cW, cH);
+      ctx.strokeRect(cX, cY, cW, cH);
+
+      // Placa Neon CYBERCLINIC
+      const flick = Math.sin(t * 12) > -0.82 ? 1 : 0.35;
+      ctx.save();
+      ctx.globalAlpha = flick;
+      ctx.fillStyle = lvl >= 2 ? '#00f0ff' : '#94a3b8';
+      ctx.font = 'bold 10px Orbitron, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('CYBERCLINIC', cw / 2, cY + 18);
+      ctx.restore();
+
+      // Porta luminosa
+      ctx.fillStyle = 'rgba(255, 0, 110, 0.25)';
+      ctx.fillRect(cw / 2 - 18, groundY - 30, 36, 30);
+      ctx.strokeStyle = '#ff006e';
+      ctx.strokeRect(cw / 2 - 18, groundY - 30, 36, 30);
+
+      // Nível 2+: Placas neon laterais
+      if (lvl >= 2) {
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(cX - 28, groundY - 46, 20, 46);
+        ctx.fillStyle = '#0c1324';
+        ctx.fillRect(cX - 26, groundY - 44, 16, 44);
+        ctx.fillStyle = '#ff006e';
+        ctx.fillRect(cX + cW + 8, groundY - 52, 22, 52);
+        ctx.fillStyle = '#0c1324';
+        ctx.fillRect(cX + cW + 10, groundY - 50, 18, 50);
+      }
+
+      // Drones de busca ativos voando em órbita da clínica
+      const activeSearchers = getStaffByRole('searcher').length;
+      for (let i = 0; i < Math.min(6, activeSearchers); i++) {
+        const ang = t * (1.2 + i * 0.25) + i * 1.4;
+        const dx = cw * 0.5 + Math.cos(ang) * (cw * 0.34);
+        const dy = ch * 0.38 + Math.sin(ang * 1.4) * 26;
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillRect(dx - 3, dy - 1.5, 6, 3);
+        ctx.fillStyle = 'rgba(0, 240, 255, 0.3)';
+        ctx.beginPath();
+        ctx.arc(dx, dy, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Drones disparados (pulso de expedição concluída)
+      for (let i = drones.length - 1; i >= 0; i--) {
+        const d = drones[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        d.life -= 0.018;
+        if (d.life <= 0) { drones.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = d.life;
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(d.x - 3, d.y - 2, 6, 4);
+        ctx.restore();
+      }
+
+      // Chuva Neon
+      ctx.lineWidth = 1;
+      rain.forEach(r => {
+        r.y += r.spd * 0.028;
+        if (r.y > 1) { r.y = -0.05; r.x = Math.random(); }
+        ctx.strokeStyle = r.c;
+        ctx.beginPath();
+        ctx.moveTo(r.x * cw, r.y * ch);
+        ctx.lineTo(r.x * cw - 2, r.y * ch + r.len);
+        ctx.stroke();
+      });
+    }
+
+    /* =========================================================================
+       11. MODAL, SAVE & RESET
+       ========================================================================= */
+    function openModal(title, html, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      currentModalCallback = onConfirm;
+      document.getElementById('modalConfirmBtn').onclick = () => {
+        if (currentModalCallback) currentModalCallback();
+        closeModal();
+      };
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+      currentModalCallback = null;
+    }
+
+    function openResetModal() {
+      openModal(
+        'RESETAR PROGRESSO',
+        'Deseja apagar todo o seu império, equipe e implantes e começar novamente do zero?',
+        () => {
+          localStorage.removeItem(SAVE_KEY);
+          state = createDefaultState();
+          clientQueue = [];
+          sectorProg.searcher = sectorProg.builder = sectorProg.surgeon = sectorProg.fixer = 0;
+          initStarterCandidates();
+          spawnClient(false);
+          addLog('Sistema reiniciado. Bem-vindo de volta ao Porão no Beco.', 'warn');
+          updateHUD();
+          renderActiveTab();
+        }
+      );
+    }
+
+    function saveGame() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        const el = document.getElementById('saveIndicator');
+        if (el) {
+          el.textContent = 'SALVO ✓';
+          el.classList.add('text-emerald-400');
+          setTimeout(() => {
+            el.textContent = 'AUTO-SAVE';
+            el.classList.remove('text-emerald-400');
+          }, 1500);
+        }
+      } catch (e) {}
+    }
+
+    function manualSave() {
+      saveGame();
+      SoundFX.scan();
+      addLog('Progresso salvo na memória local.', 'info');
+    }
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.credits === 'number') {
+          const base = createDefaultState();
+          state = {
+            ...base,
+            ...parsed,
+            inventory: { ...base.inventory, ...(parsed.inventory || {}) },
+            stats: { ...base.stats, ...(parsed.stats || {}) }
+          };
+          addLog('Sessão anterior restaurada com sucesso.', 'info');
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    /* =========================================================================
+       12. GAME LOOP PRINCIPAL
+       ========================================================================= */
+    let lastTime = performance.now();
+    let uiTimer = 0;
+    let saveTimer = 0;
+
+    function gameLoop(now) {
+      const dt = Math.min(0.25, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const uSpeed = getUniverseSpeedMult();
+
+      // 1. BUSCADORES (Expedições Idle)
+      const searchEff = getRoleEfficiency('searcher');
+      if (searchEff > 0) {
+        const cycleTime = 6.5;
+        sectorProg.searcher += (dt * searchEff * uSpeed) / cycleTime;
+        if (sectorProg.searcher >= 1) {
+          sectorProg.searcher -= 1;
+          runExpeditionCycle();
+        }
+      }
+
+      // 2. CONSTRUTORES (Conserto & Fabricação Idle)
+      const buildEff = getRoleEfficiency('builder');
+      if (buildEff > 0) {
+        const cycleTime = 5.2;
+        sectorProg.builder += (dt * buildEff * uSpeed) / cycleTime;
+        if (sectorProg.builder >= 1) {
+          sectorProg.builder -= 1;
+          runBuilderCycle();
+        }
+      }
+
+      // 3. CIRURGIÕES (Atendimento Idle)
+      const surgEff = getRoleEfficiency('surgeon');
+      const hasWorkForSurgeon = clientQueue.some(c => state.inventory[c.implantId].functional > 0);
+      if (surgEff > 0 && hasWorkForSurgeon) {
+        const cycleTime = 4.6;
+        sectorProg.surgeon += (dt * surgEff * uSpeed) / cycleTime;
+        if (sectorProg.surgeon >= 1) {
+          sectorProg.surgeon -= 1;
+          runSurgeonCycle();
+        }
+      }
+
+      // 4. FIXERS (Buscadores de Clientes) + Tráfego Natural
+      const fixerEff = getRoleEfficiency('fixer');
+      if (clientQueue.length < state.maxQueue) {
+        if (fixerEff > 0) {
+          const cycleTime = 7.5;
+          sectorProg.fixer += (dt * fixerEff * uSpeed) / cycleTime;
+          if (sectorProg.fixer >= 1) {
+            sectorProg.fixer -= 1;
+            spawnClient(true);
+          }
+        } else {
+          // Fluxo natural lento caso ainda não tenha Fixer
+          passiveClientTimer -= dt;
+          sectorProg.fixer = Math.max(0, 1 - (passiveClientTimer / 14));
+          if (passiveClientTimer <= 0) {
+            passiveClientTimer = 14;
+            spawnClient(false);
+          }
+        }
+      }
+
+      // 5. Tempo de espera dos clientes na fila
+      for (let i = clientQueue.length - 1; i >= 0; i--) {
+        clientQueue[i].timeLeft -= dt;
+        if (clientQueue[i].timeLeft <= 0) {
+          clientQueue.splice(i, 1);
+        }
+      }
+
+      // 6. Recrutamento periódico e tempo dos candidatos
+      nextCandidateIn -= dt;
+      if (nextCandidateIn <= 0) {
+        nextCandidateIn = 15;
+        spawnPeriodicCandidate(false);
+      }
+      let candExpired = false;
+      for (let i = candidates.length - 1; i >= 0; i--) {
+        candidates[i].timeLeft -= dt;
+        if (candidates[i].timeLeft <= 0) {
+          candidates.splice(i, 1);
+          candExpired = true;
+        }
+      }
+      if (candExpired) updateRecruitBadge();
+
+      // 7. Canvas
+      drawCity(now);
+
+      // 8. Atualização suave da UI (4x por segundo)
+      uiTimer += dt;
+      if (uiTimer >= 0.25) {
+        uiTimer = 0;
+        updateHUD();
+        renderActiveTab();
+      }
+
+      // 9. Auto-save a cada 12s
+      saveTimer += dt;
+      if (saveTimer >= 12) {
+        saveTimer = 0;
+        saveGame();
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    /* =========================================================================
+       13. INICIALIZAÇÃO
+       ========================================================================= */
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      const loaded = loadGame();
+      resizeCanvas();
+      initStarterCandidates();
+      spawnClient(false);
+
+      if (!loaded) {
+        addLog('Clínica clandestina aberta com ₵200 e 3 candidatos esperando!', 'recruit');
+        addLog('Dica: Vá em Recrutamento para contratar seu primeiro Buscador ou use Varredura Rápida.', 'info');
+      }
+
+      updateHUD();
+      renderActiveTab();
+
+      // Exibe o Briefing Inicial na primeira visita (ou se ainda não aceitou)
+      const hasAcceptedBriefing = localStorage.getItem(BRIEFING_KEY) === '1';
+      if (!hasAcceptedBriefing) {
+        openBriefingOverlay(true);
+      }
+
+      lastTime = performance.now();
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
